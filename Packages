@@ -1,0 +1,33 @@
+Package: com.momobless
+Name: MomoBless (RootHide)
+Version: 0.4.9
+Architecture: iphoneos-arm64e
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000) | ellekit
+Maintainer: MicVoice
+Author: MicVoice
+Installed-Size: 331
+Description: 陌陌已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）
+Filename: debs/MomoBless_0.4.9_iphoneos-arm64e_RootHide.deb
+Size: 83176
+MD5sum: 7e9adc45855aed340371db0b616cd627
+SHA1: a26b2b584b8c2d188fa28bc5bb8ee8fb951f4126
+SHA256: f340342559ed473ae7421c466e60d64ec4ce2723c3f531cb249362d7bf3755e5
+SHA512: 5a2f09e7ff10e2d02e110011a3ab0231d09b740d14f482a7f4bff55c193d2ee557a36681c03748d44d1f6532c1482923ed43889a36865afe6cd5516d20b6647d
+
+Package: com.momobless
+Name: MomoBless (Rootless)
+Version: 0.4.9
+Architecture: iphoneos-arm64
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000) | ellekit
+Maintainer: MicVoice
+Author: MicVoice
+Installed-Size: 331
+Description: 陌陌已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）
+Filename: debs/MomoBless_0.4.9_iphoneos-arm64_Rootless.deb
+Size: 83204
+MD5sum: 657942242c25befdc65b5c4808869f09
+SHA1: 9c74a7ef74b8160ee99deb9e2813cefbd368b624
+SHA256: 47ef10cfa8aa9137869a0396e1f1688e86da38d1f1774384cc47e4bc1ae27993
+SHA512: dca1e3112ceae9282396f611eb01bfc0405ca06c8fd8b9a0badfad3d650f080a885d8eb1e8faac4c9ea3e603dbf553c73e59d068b26c6328259ef741650e20c3
