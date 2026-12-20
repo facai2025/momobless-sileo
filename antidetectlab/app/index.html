@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="防检测图片" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>防检测图片生成器 · Anti-Detect Image Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236c8cff'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EAD%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">AD</div>
+      <div>
+        <h1>防检测图片生成器</h1>
+        <p>人眼可读 · 机器难识 —— 扭曲 / 噪声 / 干扰的对抗样本工作台</p>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="模式切换">
+      <button class="tab is-active" role="tab" data-mode="text" aria-selected="true" type="button">文字验证码</button>
+      <button class="tab" role="tab" data-mode="image" aria-selected="false" type="button">图片扰动</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <div class="panel-head">
+        <h2>参数</h2>
+        <div class="seed-row">
+          <label for="seedInput">种子</label>
+          <input id="seedInput" type="number" min="0" max="4294967295" step="1" value="1" />
+          <button id="btnRandomSeed" class="mini" type="button">随机</button>
+        </div>
+      </div>
+
+      <div class="seed-pool">
+        <label for="seedPoolSelect">种子池（10,000 个，选择即生成）</label>
+        <select id="seedPoolSelect"></select>
+      </div>
+
+      <div class="presets">
+        <label for="presetSelect">预设风格</label>
+        <select id="presetSelect"></select>
+      </div>
+
+      <!-- 文字模式 -->
+      <div id="textPanel" class="panel-body">
+        <div class="field">
+          <label for="textInput">文字内容（支持多行）</label>
+          <textarea id="textInput" rows="3" maxlength="64" autocomplete="off" spellcheck="false" placeholder="支持手动回车换行；长文本会自动换行">A8K3F</textarea>
+          <label class="check" for="autoWrap">
+            <input id="autoWrap" type="checkbox" checked />
+            <span>自动换行（长文字自动分行）</span>
+          </label>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="fontSelect">字体</label>
+            <select id="fontSelect">
+              <option value="Microsoft YaHei">微软雅黑</option>
+              <option value="SimHei">黑体</option>
+              <option value="KaiTi">楷体</option>
+              <option value="SimSun">宋体</option>
+              <option value="Arial">Arial</option>
+              <option value="Consolas">Consolas（等宽）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bgSelect">背景 / 伪装图</label>
+            <select id="bgSelect">
+              <option value="light">浅色纸面</option>
+              <option value="color">彩色底</option>
+              <option value="dark">深色底</option>
+              <option value="landscape" selected>风景图（内置）</option>
+              <option value="building">建筑图（内置）</option>
+              <option value="custom">自定义伪装图（需上传）</option>
+            </select>
+          </div>
+        </div>
+        <div class="file-row">
+          <label class="mini file-mini" for="bgFileInput">上传风景 / 建筑伪装图</label>
+          <input id="bgFileInput" class="visually-hidden" type="file" accept="image/*" />
+          <span id="bgFileName" class="file-name">未选择伪装图</span>
+        </div>
+        <div class="slider">
+          <label for="noise">噪声强度 <output id="noiseOut">35</output></label>
+          <input id="noise" type="range" min="0" max="100" step="1" value="35" />
+        </div>
+        <div class="slider">
+          <label for="distort">扭曲抖动 <output id="distortOut">55</output></label>
+          <input id="distort" type="range" min="0" max="100" step="1" value="55" />
+        </div>
+        <div class="slider">
+          <label for="lines">干扰线 <output id="linesOut">45</output></label>
+          <input id="lines" type="range" min="0" max="100" step="1" value="45" />
+        </div>
+        <div class="slider">
+          <label for="dots">散点 <output id="dotsOut">50</output></label>
+          <input id="dots" type="range" min="0" max="100" step="1" value="50" />
+        </div>
+        <div class="slider">
+          <label for="blur">模糊 <output id="blurOut">0.4</output></label>
+          <input id="blur" type="range" min="0" max="2.5" step="0.1" value="0.4" />
+        </div>
+        <div class="slider">
+          <label for="contrast">对比度 <output id="contrastOut">100%</output></label>
+          <input id="contrast" type="range" min="40" max="130" step="1" value="100" />
+        </div>
+        <details class="advanced" open>
+          <summary>高级防检测</summary>
+          <div class="adv-body">
+            <p class="adv-hint">弹性形变 / 遮挡贴片 / 字符叠压 / 假字干扰 / 色彩错位，数值越高机器越难识别，人眼也更吃力。</p>
+            <div class="slider">
+              <label for="elastic">弹性形变 <output id="elasticOut">0</output></label>
+              <input id="elastic" type="range" min="0" max="100" step="1" value="0" />
+            </div>
+            <div class="slider">
+              <label for="patches">遮挡贴片 <output id="patchesOut">0</output></label>
+              <input id="patches" type="range" min="0" max="100" step="1" value="0" />
+            </div>
+            <div class="slider">
+              <label for="squeeze">字符叠压 <output id="squeezeOut">0</output></label>
+              <input id="squeeze" type="range" min="0" max="100" step="1" value="0" />
+            </div>
+            <div class="slider">
+              <label for="fakes">假字干扰 <output id="fakesOut">0</output></label>
+              <input id="fakes" type="range" min="0" max="100" step="1" value="0" />
+            </div>
+            <div class="slider">
+              <label for="chromatic">色彩错位 <output id="chromaticOut">0</output></label>
+              <input id="chromatic" type="range" min="0" max="100" step="1" value="0" />
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 图片模式 -->
+      <div id="imagePanel" class="panel-body" hidden>
+        <div class="field">
+          <span class="field-label">选择图片（本地处理，不上传）</span>
+          <label class="file-picker" for="fileInput">
+            <span class="picker-icon" aria-hidden="true">＋</span>
+            <span>选择图片</span>
+          </label>
+          <input id="fileInput" class="visually-hidden" type="file" accept="image/*" />
+          <div class="file-row">
+            <button id="btnDemo" class="mini" type="button">载入示例图片</button>
+            <span id="fileName" class="file-name">未选择文件</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="imgSize">输出最大边</label>
+          <select id="imgSize">
+            <option value="512">512 px</option>
+            <option value="768" selected>768 px</option>
+            <option value="1024">1024 px</option>
+          </select>
+        </div>
+        <div class="slider">
+          <label for="imgNoise">噪点强度 <output id="imgNoiseOut">35</output></label>
+          <input id="imgNoise" type="range" min="0" max="100" step="1" value="35" />
+        </div>
+        <div class="slider">
+          <label for="imgDistort">波形扭曲 <output id="imgDistortOut">40</output></label>
+          <input id="imgDistort" type="range" min="0" max="100" step="1" value="40" />
+        </div>
+        <div class="slider">
+          <label for="imgColor">颜色抖动 <output id="imgColorOut">35</output></label>
+          <input id="imgColor" type="range" min="0" max="100" step="1" value="35" />
+        </div>
+        <div class="slider">
+          <label for="imgBlock">分块纹理 <output id="imgBlockOut">35</output></label>
+          <input id="imgBlock" type="range" min="0" max="100" step="1" value="35" />
+        </div>
+        <div class="slider">
+          <label for="imgBlur">模糊 <output id="imgBlurOut">0.0</output></label>
+          <input id="imgBlur" type="range" min="0" max="2.5" step="0.1" value="0" />
+        </div>
+        <div class="slider">
+          <label for="imgContrast">对比度 <output id="imgContrastOut">100%</output></label>
+          <input id="imgContrast" type="range" min="40" max="130" step="1" value="100" />
+        </div>
+        <div class="slider">
+          <label for="imgElastic">弹性形变 <output id="imgElasticOut">0</output></label>
+          <input id="imgElastic" type="range" min="0" max="100" step="1" value="0" />
+        </div>
+        <div class="slider">
+          <label for="imgChromatic">色彩错位 <output id="imgChromaticOut">0</output></label>
+          <input id="imgChromatic" type="range" min="0" max="100" step="1" value="0" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnGenerate" class="primary" type="button">生成</button>
+        <button id="btnDownload" class="secondary" type="button" disabled>下载 PNG</button>
+      </div>
+      <p class="hint">所有处理都在浏览器本地完成，图片不会离开你的设备。种子池提供 1–10000 共 10,000 个互不相同的种子（也可手动输入更大的种子）；同一组参数 + 同一种子可复现同一结果。界面状态会自动保存，切到后台再回来时自动恢复。</p>
+    </aside>
+
+    <section class="stage">
+      <div class="canvas-wrap">
+        <canvas id="preview" width="600" height="240" aria-label="生成结果预览"></canvas>
+      </div>
+      <div class="meta">
+        <span id="metaInfo">—</span>
+        <span id="statusMsg" role="status"></span>
+      </div>
+      <p class="note">原理：字符抖动、波形扭曲、干扰线、散点、噪声、低对比、颜色抖动、分块扰动，以及弹性形变、遮挡贴片、字符叠压、假字干扰、色彩错位等手段，干扰 OCR 与图像分类器。文字模式还可用风景 / 建筑图作为伪装背景。工具不保证能骗过 GPT-4o / Gemini 等强多模态模型或专门训练的检测器；请勿用于绕过平台内容审核、规避监管或侵害他人权益。</p>
+    </section>
+  </main>
+
+  <div id="exportOverlay" class="export-overlay" hidden>
+    <div class="export-card" role="dialog" aria-modal="true" aria-label="保存图片">
+      <p class="export-title">保存图片</p>
+      <p class="export-hint">长按图片 → 选择“存储到照片”</p>
+      <img id="exportImage" alt="生成的图片" />
+      <button id="btnExportClose" class="secondary" type="button">关闭</button>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

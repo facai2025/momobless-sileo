@@ -750,7 +750,7 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
         <button id="btnGenerate" class="primary" type="button">生成</button>
         <button id="btnDownload" class="secondary" type="button" disabled>下载 PNG</button>
       </div>
-      <p class="hint">所有处理都在浏览器本地完成，图片不会离开你的设备。种子池提供 1–10000 共 10,000 个互不相同的种子（也可手动输入更大的种子）；同一组参数 + 同一种子可复现同一结果。</p>
+      <p class="hint">所有处理都在浏览器本地完成，图片不会离开你的设备。种子池提供 1–10000 共 10,000 个互不相同的种子（也可手动输入更大的种子）；同一组参数 + 同一种子可复现同一结果。界面状态会自动保存，切到后台再回来时自动恢复。</p>
     </aside>
 
     <section class="stage">
@@ -856,14 +856,22 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
 
   const DEFAULT_PRESET = { text: 'adversarial', image: 'adversarial' };
 
+  const TEXT_SLIDER_IDS = ['noise', 'distort', 'lines', 'dots', 'blur', 'contrast', 'elastic', 'patches', 'squeeze', 'fakes', 'chromatic'];
+  const IMAGE_SLIDER_IDS = ['imgNoise', 'imgDistort', 'imgColor', 'imgBlock', 'imgBlur', 'imgContrast', 'imgElastic', 'imgChromatic'];
+  const STORAGE_KEY = 'antidetectlab.state.v1';
+  const IDB_NAME = 'antidetectlab';
+  const IDB_STORE = 'images';
+
   const state = {
     mode: 'text',
     img: null,
     imgName: '',
+    imgDemo: false,
     bgImg: null,
     bgName: '',
     lastSeed: 1
   };
+  let persistenceReady = false;
 
   /* ------------------------------------------------------------------ *
    *  文字模式绘制
@@ -2003,6 +2011,207 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
     syncSeedPool();
   }
 
+  /* ------------------------------------------------------------------ *
+   *  页面状态持久化（后台切回时不丢界面；图片放 IndexedDB）
+   * ------------------------------------------------------------------ */
+  function safeStorageGet(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function safeStorageSet(key, value) {
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function loadSavedState() {
+    let raw = safeStorageGet(STORAGE_KEY);
+    if (!raw) {
+      try {
+        if (window.name && window.name.indexOf('ADSTATE:') === 0) raw = window.name.slice(8);
+      } catch (err) {
+        raw = null;
+      }
+    }
+    if (!raw) return null;
+    try {
+      const data = JSON.parse(raw);
+      return data && data.v === 1 ? data : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function collectState() {
+    const sliders = {};
+    TEXT_SLIDER_IDS.concat(IMAGE_SLIDER_IDS).forEach((id) => {
+      const el = $(id);
+      if (el) sliders[id] = el.value;
+    });
+    return {
+      v: 1,
+      mode: state.mode,
+      seed: $('seedInput').value,
+      preset: $('presetSelect').value,
+      text: $('textInput').value,
+      font: $('fontSelect').value,
+      bg: $('bgSelect').value,
+      autoWrap: $('autoWrap').checked,
+      imgSize: $('imgSize').value,
+      sliders,
+      imgName: state.imgName,
+      imgDemo: !!state.imgDemo,
+      bgName: state.bgName
+    };
+  }
+
+  function saveStateNow() {
+    if (!persistenceReady) return;
+    let data;
+    try {
+      data = JSON.stringify(collectState());
+    } catch (err) {
+      return;
+    }
+    if (!safeStorageSet(STORAGE_KEY, data)) {
+      try {
+        window.name = 'ADSTATE:' + data;
+      } catch (err) {
+        /* 完全禁止存储的环境（例如 data: 来源）只能退化为不记忆 */
+      }
+    }
+  }
+
+  function hasOption(select, value) {
+    if (!select) return false;
+    return Array.prototype.some.call(select.options, (opt) => opt.value === value);
+  }
+
+  function applySavedDom(saved) {
+    if (typeof saved.text === 'string') $('textInput').value = saved.text;
+    if (typeof saved.font === 'string' && hasOption($('fontSelect'), saved.font)) $('fontSelect').value = saved.font;
+    if (typeof saved.bg === 'string' && hasOption($('bgSelect'), saved.bg)) $('bgSelect').value = saved.bg;
+    if (typeof saved.autoWrap === 'boolean') $('autoWrap').checked = saved.autoWrap;
+    if (typeof saved.imgSize === 'string' && hasOption($('imgSize'), saved.imgSize)) $('imgSize').value = saved.imgSize;
+    const sliders = saved.sliders || {};
+    TEXT_SLIDER_IDS.concat(IMAGE_SLIDER_IDS).forEach((id) => {
+      if (sliders[id] !== undefined && sliders[id] !== null) setSlider(id, sliders[id]);
+    });
+    if (typeof saved.preset === 'string' && hasOption($('presetSelect'), saved.preset)) {
+      $('presetSelect').value = saved.preset;
+    }
+  }
+
+  let idbPromise = null;
+
+  function openIdb() {
+    if (!('indexedDB' in window)) return Promise.reject(new Error('IndexedDB unavailable'));
+    if (!idbPromise) {
+      idbPromise = new Promise((resolve, reject) => {
+        let req;
+        try {
+          req = indexedDB.open(IDB_NAME, 1);
+        } catch (err) {
+          reject(err);
+          return;
+        }
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error('IndexedDB open failed'));
+        req.onblocked = () => reject(new Error('IndexedDB blocked'));
+      });
+      idbPromise.catch(() => {
+        idbPromise = null;
+      });
+    }
+    return idbPromise;
+  }
+
+  async function idbSet(key, value) {
+    try {
+      const db = await openIdb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(value, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error || new Error('IndexedDB write failed'));
+        tx.onabort = () => reject(tx.error || new Error('IndexedDB write aborted'));
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  async function idbGet(key) {
+    try {
+      const db = await openIdb();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(key);
+        req.onsuccess = () => resolve(req.result === undefined ? null : req.result);
+        req.onerror = () => reject(req.error || new Error('IndexedDB read failed'));
+      });
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function loadImageFromDataUrl(dataUrl) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('Image decode failed'));
+      img.src = dataUrl;
+    });
+  }
+
+  async function restoreSavedImages(saved) {
+    if (saved.imgDemo) {
+      state.img = makeDemoCanvas();
+      state.imgDemo = true;
+      state.imgName = saved.imgName || '示例图片';
+      $('fileName').textContent = '示例图片（程序生成）';
+    } else if (saved.imgName) {
+      const dataUrl = await idbGet('source');
+      if (typeof dataUrl === 'string' && dataUrl) {
+        try {
+          const img = await loadImageFromDataUrl(dataUrl);
+          state.img = img;
+          state.imgDemo = false;
+          state.imgName = saved.imgName;
+          $('fileName').textContent = saved.imgName;
+        } catch (err) {
+          /* 图片解码失败时回退到未选择状态 */
+        }
+      }
+    }
+
+    if (saved.bgName) {
+      const dataUrl = await idbGet('bg');
+      if (typeof dataUrl === 'string' && dataUrl) {
+        try {
+          const img = await loadImageFromDataUrl(dataUrl);
+          state.bgImg = img;
+          state.bgName = saved.bgName;
+          $('bgFileName').textContent = saved.bgName;
+        } catch (err) {
+          /* 图片解码失败时回退到未选择状态 */
+        }
+      }
+    }
+  }
+
   function readTextParams() {
     return {
       text: $('textInput').value,
@@ -2129,6 +2338,8 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
     } catch (err) {
       console.error(err);
       flash('生成失败：' + (err && err.message ? err.message : String(err)), '');
+    } finally {
+      saveStateNow();
     }
   }
 
@@ -2164,9 +2375,7 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
   }
 
   function presetIds() {
-    return state.mode === 'text'
-      ? ['noise', 'distort', 'lines', 'dots', 'blur', 'contrast', 'elastic', 'patches', 'squeeze', 'fakes', 'chromatic']
-      : ['imgNoise', 'imgDistort', 'imgColor', 'imgBlock', 'imgBlur', 'imgContrast', 'imgElastic', 'imgChromatic'];
+    return state.mode === 'text' ? TEXT_SLIDER_IDS : IMAGE_SLIDER_IDS;
   }
 
   function setPresetValues(key) {
@@ -2203,8 +2412,7 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
     sync();
   }
 
-  function switchMode(mode) {
-    if (mode === state.mode) return;
+  function applyModeUi(mode) {
     state.mode = mode;
     document.querySelectorAll('.tab').forEach((b) => {
       const on = b.dataset.mode === mode;
@@ -2213,6 +2421,11 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
     });
     $('textPanel').hidden = mode !== 'text';
     $('imagePanel').hidden = mode !== 'image';
+  }
+
+  function switchMode(mode) {
+    if (mode === state.mode) return;
+    applyModeUi(mode);
     buildPresets();
     setPresetValues(DEFAULT_PRESET[mode]);
     render();
@@ -2220,6 +2433,7 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
 
   function loadDemo(notify) {
     state.img = makeDemoCanvas();
+    state.imgDemo = true;
     state.imgName = '示例图片';
     $('fileName').textContent = '示例图片（程序生成）';
     render();
@@ -2242,11 +2456,12 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
     const reader = new FileReader();
     reader.onload = () => {
       const img = new Image();
-      img.onload = () => {
+      img.onload = async () => {
         state.bgImg = img;
         state.bgName = file.name;
         $('bgFileName').textContent = file.name;
         $('bgSelect').value = 'custom';
+        if (typeof reader.result === 'string') await idbSet('bg', reader.result);
         render();
         flash('伪装图已载入', '已生成，可下载');
       };
@@ -2271,12 +2486,16 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
       return;
     }
     state.imgName = file.name;
+    state.imgDemo = false;
     $('fileName').textContent = file.name;
     const reader = new FileReader();
     reader.onload = () => {
       const img = new Image();
-      img.onload = () => {
+      img.onload = async () => {
         state.img = img;
+        state.imgDemo = false;
+        state.imgName = file.name;
+        if (typeof reader.result === 'string') await idbSet('source', reader.result);
         render();
         flash('图片已载入', '已生成，可下载');
       };
@@ -2370,27 +2589,53 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
     $('fontSelect').addEventListener('change', render);
     $('bgSelect').addEventListener('change', render);
     $('bgFileInput').addEventListener('change', onBgFile);
-    ['noise', 'distort', 'lines', 'dots', 'blur', 'contrast', 'elastic', 'patches', 'squeeze', 'fakes', 'chromatic'].forEach(bindSlider);
+    TEXT_SLIDER_IDS.forEach(bindSlider);
 
     $('fileInput').addEventListener('change', onFile);
     $('btnDemo').addEventListener('click', () => loadDemo(true));
     $('imgSize').addEventListener('change', render);
-    ['imgNoise', 'imgDistort', 'imgColor', 'imgBlock', 'imgBlur', 'imgContrast', 'imgElastic', 'imgChromatic'].forEach(bindSlider);
+    IMAGE_SLIDER_IDS.forEach(bindSlider);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') saveStateNow();
+    });
+    window.addEventListener('pagehide', saveStateNow);
+    window.addEventListener('beforeunload', saveStateNow);
   }
 
   /* ------------------------------------------------------------------ *
    *  启动
    * ------------------------------------------------------------------ */
-  function init() {
+  async function init() {
     const q = new URLSearchParams(location.search);
+    const saved = loadSavedState();
+
+    // 初始模式：URL 参数优先，其次恢复上次模式
+    let initialMode = 'text';
+    if (saved && saved.mode === 'image') initialMode = 'image';
+    if (q.get('mode') === 'image') initialMode = 'image';
+    else if (q.get('mode') === 'text') initialMode = 'text';
+
+    applyModeUi(initialMode);
+    buildPresets();
+    bindEvents();
+    populateSeedPool();
+    setPresetValues(DEFAULT_PRESET[initialMode]);
+
     if (q.has('seed')) {
       const v = Number.parseInt(q.get('seed'), 10);
       if (Number.isFinite(v)) {
         $('seedInput').value = String(Math.max(0, Math.min(0xFFFFFFFF, v)));
       }
+    } else if (saved && saved.seed) {
+      $('seedInput').value = String(saved.seed);
     } else {
       $('seedInput').value = String(randomPoolSeed());
     }
+    syncSeedPool();
+
+    // 先恢复上次的界面状态（不触发重新渲染），再用 URL 参数覆盖
+    if (saved) applySavedDom(saved);
     if (q.has('text')) $('textInput').value = q.get('text');
     if (q.get('autowrap') === '0') $('autoWrap').checked = false;
     if (q.has('bg')) {
@@ -2399,18 +2644,20 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
         $('bgSelect').value = bg;
       }
     }
-    if (isIOSDevice()) {
-      $('btnDownload').textContent = '保存图片';
+
+    // 异步恢复上传的图片 / 自定义伪装图
+    if (saved) {
+      try {
+        await restoreSavedImages(saved);
+      } catch (err) {
+        console.warn('restore images failed', err);
+      }
     }
-
-    buildPresets();
-    bindEvents();
-    populateSeedPool();
-    setPresetValues(DEFAULT_PRESET[state.mode]);
-
-    if (q.get('mode') === 'image') {
-      switchMode('image');
-      if (q.get('demo') === '1') loadDemo(false);
+    if (q.get('demo') === '1') {
+      state.img = makeDemoCanvas();
+      state.imgDemo = true;
+      state.imgName = '示例图片';
+      $('fileName').textContent = '示例图片（程序生成）';
     }
 
     if (q.has('preset')) {
@@ -2420,8 +2667,22 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
         setPresetValues(q.get('preset'));
       }
     }
+    if (isIOSDevice()) {
+      $('btnDownload').textContent = '保存图片';
+    }
 
+    persistenceReady = true;
     render();
+  }
+
+  // 离线缓存：HTTPS / localhost 下注册 Service Worker
+  if ('serviceWorker' in navigator &&
+      (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch((err) => {
+        console.warn('Service Worker registration failed', err);
+      });
+    });
   }
 
   if (document.readyState === 'loading') {
