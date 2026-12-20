@@ -108,22 +108,22 @@ SHA256: 36243fd45631d63864687a4dd9b9c83f37b206f79f752d09bf52f4b8432975ba
 SHA512: 792ea40b61743aaf6fdd7bc4ca1c2dd2a2ae5a8d502f16e44c93592bf44daeaa6820468b53a6322e1c79389cc7caed8dc4355913e087c5a3eda241d78e8a874d
 
 Package: com.amg456.rootless20
-Version: 20.0+revision2+rh1
+Version: 20.0+revision2+rh2
 Architecture: iphoneos-arm64e
 Maintainer: AMG
 Author: AMG
 Section: Tweaks
 Priority: optional
 Depends: firmware (>= 15.0), mobilesubstrate | ellekit, uikittools
-Installed-Size: 14906
+Installed-Size: 14914
 Name: 奔驰工具隐根测试版
 Description: 插件介绍
  提供效率清理、全息备份、模拟定位、脚本调用、智能飞行、防越狱检测等工具入口。
  .
  适用环境：RootHide（隐根）越狱。
-Filename: debs/AMG_20.0+revision2+rh1_iphoneos-arm64e_RootHide.deb
-Size: 6418294
-MD5sum: 27ec36fd3c4c9938f64f8b62b9290b17
-SHA1: 0969db1fce632609767a57485e74013878adb279
-SHA256: 83c31d7646291d56593b2edf23c57b935c35580fcbc251092fd2aea868afc4d3
-SHA512: 800c55a932d4bca603788c12b28c5e9512a16f082a172c0e69d2f7d13675ed6698cfa921095964af45a385d5b7aad7585ff186d16a7c9a8a3992851294d08e89
+Filename: debs/AMG_20.0+revision2+rh2_iphoneos-arm64e_RootHide.deb
+Size: 6416018
+MD5sum: 21aca4269b9d66e7dbe33e77e6f473fb
+SHA1: 810f13243f297388c9ace7b6caa75ef7ff17fc9b
+SHA256: 46fe031b2cf0d4dbefd19666b1651f0839343b446e8c5078c18dfcfe062e7320
+SHA512: 5591aebebd6f3f2f7b2fb1d9bc63ba094d883e7ffc081402f7ce3c7bb20aa5132f2f38d0518526e86ed71506fb8c35568d442a32bced71a99e141f78993c4757

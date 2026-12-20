@@ -21,9 +21,9 @@ https://facai2025.github.io/momobless-sileo/
 ## 奔驰工具（无根 / 隐根）
 
 - `奔驰工具普通多巴胺无根测试版` 20.0+revision2+rl1 — arm64 / 普通多巴胺无根越狱，已补齐核心文件
-- `奔驰工具隐根测试版` 20.0+revision2+rh1 — arm64e / RootHide（隐根），已补齐核心文件
+- `奔驰工具隐根测试版` 20.0+revision2+rh2 — arm64e / RootHide（隐根），已补齐核心文件并修正 TG 授权路径
 - 两个版本都已补齐核心文件，可独立安装；它们共用同一个包名，请按设备越狱类型安装，不要同时安装；切换版本时先卸载旧包。
-- 下载：[无根版](debs/AMG_20.0+revision2+rl1_iphoneos-arm64_Rootless.deb) · [隐根版](debs/AMG_20.0+revision2+rh1_iphoneos-arm64e_RootHide.deb)
+- 下载：[无根版](debs/AMG_20.0+revision2+rl1_iphoneos-arm64_Rootless.deb) · [隐根版](debs/AMG_20.0+revision2+rh2_iphoneos-arm64e_RootHide.deb)
 <!-- amg456-roothide-end -->
 
 <!-- antidetectlab-start -->
