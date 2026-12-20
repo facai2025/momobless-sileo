@@ -1,7 +1,7 @@
 /* AntiDetectLab offline app shell.
  * Bump CACHE when changing index.html / app.js / styles.css / icon-180.png.
  */
-const CACHE = 'antidetectlab-app-v1.0.2';
+const CACHE = 'antidetectlab-app-v1.0.3';
 const ASSETS = ['./', './index.html', './app.js', './styles.css', './icon-180.png'];
 
 self.addEventListener('install', (event) => {

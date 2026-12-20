@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0b1020" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -28,7 +28,18 @@
 
 [hidden] { display: none !important; }
 
-html, body { margin: 0; min-height: 100%; }
+html, body {
+  margin: 0;
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+
+/* 禁止页面被双击放大（iOS WebClip 里尤其容易发生）；保留正常点击和滚动。 */
+button, a, input, select, textarea, label, .tab {
+  touch-action: manipulation;
+}
 
 body {
   font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
@@ -127,10 +138,15 @@ body {
   .canvas-wrap { min-height: 200px; padding: 10px; }
   .seed-row { flex-wrap: wrap; }
   #seedInput { flex: 1; min-width: 100px; }
-  select, input[type="number"], input[type="text"], textarea { font-size: 16px; }
-  .seed-row input, .seed-row label { font-size: 16px; }
+  select, input[type="number"], input[type="text"], textarea { font-size: 16px !important; }
+  .seed-row input { font-size: 16px !important; }
   .seed-row label { font-size: 13px; }
   .file-row .file-name { max-width: 150px; }
+}
+
+/* iOS 上表单控件小于 16px 时，聚焦也会触发自动缩放。 */
+@supports (-webkit-touch-callout: none) {
+  input, select, textarea { font-size: 16px !important; }
 }
 
 .export-overlay {
@@ -270,6 +286,22 @@ textarea:focus {
   margin: 0;
   accent-color: var(--accent);
   cursor: pointer;
+}
+
+input[type="color"] {
+  width: 100%;
+  height: 42px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(10, 16, 34, 0.65);
+  cursor: pointer;
+}
+
+input[type="color"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(108, 140, 255, 0.15);
+  outline: none;
 }
 
 input[type="number"] { font-variant-numeric: tabular-nums; }
@@ -712,6 +744,59 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
             <option value="1024">1024 px</option>
           </select>
         </div>
+        <details class="advanced" open>
+          <summary>在图片上叠加文字（可选）</summary>
+          <div class="adv-body">
+            <p class="adv-hint">文字默认会先画到图片上，再和图片一起做扰动（文字也会被扰动）；取消“文字也参与扰动”则文字最后再画，保持清晰。文字内容支持手动换行，超出图片宽度会自动换行，并按图片尺寸等比缩放。</p>
+            <div class="field">
+              <label for="imgText">文字内容（支持多行，可留空）</label>
+              <textarea id="imgText" rows="2" maxlength="80" autocomplete="off" spellcheck="false" placeholder="例如：仅限内部使用 / 我的照片"></textarea>
+              <label class="check" for="imgTextAutoWrap">
+                <input id="imgTextAutoWrap" type="checkbox" checked />
+                <span>自动换行（超宽时自动分行）</span>
+              </label>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="imgFontSelect">字体</label>
+                <select id="imgFontSelect">
+                  <option value="Microsoft YaHei">微软雅黑</option>
+                  <option value="SimHei">黑体</option>
+                  <option value="KaiTi">楷体</option>
+                  <option value="SimSun">宋体</option>
+                  <option value="Arial">Arial</option>
+                  <option value="Consolas">Consolas（等宽）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="imgTextPos">位置</label>
+                <select id="imgTextPos">
+                  <option value="top-left">左上</option>
+                  <option value="top-center">顶部居中</option>
+                  <option value="top-right">右上</option>
+                  <option value="center">居中</option>
+                  <option value="bottom-left">左下</option>
+                  <option value="bottom-center" selected>底部居中</option>
+                  <option value="bottom-right">右下</option>
+                </select>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="imgTextColor">文字颜色</label>
+                <input id="imgTextColor" type="color" value="#ffffff" />
+              </div>
+              <div class="slider">
+                <label for="imgTextSize">文字大小 <output id="imgTextSizeOut">48</output></label>
+                <input id="imgTextSize" type="range" min="12" max="96" step="1" value="48" />
+              </div>
+            </div>
+            <label class="check" for="imgTextBefore">
+              <input id="imgTextBefore" type="checkbox" checked />
+              <span>文字也参与图片扰动（取消后文字保持清晰）</span>
+            </label>
+          </div>
+        </details>
         <div class="slider">
           <label for="imgNoise">噪点强度 <output id="imgNoiseOut">35</output></label>
           <input id="imgNoise" type="range" min="0" max="100" step="1" value="35" />
@@ -779,6 +864,34 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
   'use strict';
 
   const $ = (id) => document.getElementById(id);
+
+  /* ------------------------------------------------------------------ *
+   *  iOS 防双击放大（兜底）
+   *  某些 iOS 版本会无视 viewport 的 user-scalable=no，也不完全遵守
+   *  touch-action。这里再拦截一次同一位置的快速双击，避免 WebClip 页面
+   *  被误放大；输入框/文本域/下拉框不拦截，保留正常输入和文本选择。
+   * ------------------------------------------------------------------ */
+  (function preventDoubleTapZoom() {
+    let lastTapAt = 0;
+    let lastTapX = 0;
+    let lastTapY = 0;
+    document.addEventListener('touchend', (event) => {
+      if (event.touches && event.touches.length) return;
+      const touch = event.changedTouches && event.changedTouches[0];
+      if (!touch) return;
+      const target = event.target;
+      const tag = target && target.tagName ? target.tagName.toUpperCase() : '';
+      const isEditable = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      const now = Date.now();
+      const near = Math.abs(touch.clientX - lastTapX) <= 30 && Math.abs(touch.clientY - lastTapY) <= 30;
+      if (!isEditable && near && now - lastTapAt <= 300) {
+        event.preventDefault();
+      }
+      lastTapAt = now;
+      lastTapX = touch.clientX;
+      lastTapY = touch.clientY;
+    }, { passive: false });
+  })();
 
   /* ------------------------------------------------------------------ *
    *  随机数：mulberry32 + Box-Muller 高斯
@@ -1935,6 +2048,102 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
     return c;
   }
 
+  function isLightHexColor(color) {
+    const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(color || '').trim());
+    if (!m) return true;
+    let h = m[1];
+    if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+    const r = parseInt(h.slice(0, 2), 16);
+    const g = parseInt(h.slice(2, 4), 16);
+    const b = parseInt(h.slice(4, 6), 16);
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) > 150;
+  }
+
+  function wrapOverlayLines(ctx, text, autoWrap, maxWidth) {
+    const lines = [];
+    String(text).replace(/\r/g, '').split('\n').forEach((para) => {
+      if (!para) {
+        lines.push('');
+        return;
+      }
+      if (!autoWrap) {
+        lines.push(para);
+        return;
+      }
+      let line = '';
+      Array.from(para).forEach((ch) => {
+        const next = line + ch;
+        if (line && ctx.measureText(next).width > maxWidth) {
+          lines.push(line);
+          line = /\s/.test(ch) ? '' : ch;
+        } else {
+          line = next;
+        }
+      });
+      if (line) lines.push(line);
+      else if (!line && !lines.length) lines.push('');
+    });
+    return lines.length ? lines : [''];
+  }
+
+  function drawImageOverlay(ctx, W, H, p) {
+    const text = String(p.overlayText || '').trim();
+    if (!text) return;
+
+    const family = p.overlayFont || 'Microsoft YaHei';
+    const fontStack = `"${family}", "Microsoft YaHei", "PingFang SC", "Arial", sans-serif`;
+    const maxSide = Math.max(W, H);
+    let fontSize = Math.max(10, Number(p.overlayTextSize || 48) * (maxSide / 768));
+    const margin = Math.max(12, Math.min(W, H) * 0.055);
+    const maxWidth = Math.max(20, W - margin * 2);
+    const maxHeight = Math.max(20, H - margin * 2);
+    const autoWrap = p.overlayAutoWrap !== false;
+
+    let lines = [];
+    let lineWidth = 0;
+    let lineHeight = 0;
+    let blockHeight = 0;
+    for (let i = 0; i < 24; i++) {
+      ctx.font = `800 ${fontSize}px ${fontStack}`;
+      lines = wrapOverlayLines(ctx, text, autoWrap, maxWidth);
+      lineWidth = 0;
+      lines.forEach((line) => {
+        lineWidth = Math.max(lineWidth, ctx.measureText(line).width);
+      });
+      lineHeight = fontSize * 1.18;
+      blockHeight = lines.length * lineHeight;
+      if ((lineWidth <= maxWidth && blockHeight <= maxHeight) || fontSize <= 10) break;
+      fontSize *= 0.88;
+    }
+
+    const pos = p.overlayTextPos || 'bottom-center';
+    const align = pos.indexOf('left') !== -1 ? 'left' : pos.indexOf('right') !== -1 ? 'right' : 'center';
+    const x = align === 'left' ? margin : align === 'right' ? W - margin : W / 2;
+    let top;
+    if (pos.indexOf('top') === 0) top = margin;
+    else if (pos === 'center') top = (H - blockHeight) / 2;
+    else top = H - margin - blockHeight;
+
+    const fill = p.overlayTextColor || '#ffffff';
+    const outline = isLightHexColor(fill) ? 'rgba(0, 0, 0, 0.92)' : 'rgba(255, 255, 255, 0.92)';
+
+    ctx.save();
+    ctx.font = `800 ${fontSize}px ${fontStack}`;
+    ctx.textAlign = align;
+    ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = Math.max(2, fontSize * 0.13);
+    ctx.strokeStyle = outline;
+    ctx.fillStyle = fill;
+    lines.forEach((line, idx) => {
+      if (!line) return;
+      const y = top + lineHeight * (idx + 0.5);
+      ctx.strokeText(line, x, y);
+      ctx.fillText(line, x, y);
+    });
+    ctx.restore();
+  }
+
   function renderImage(p) {
     const img = state.img;
     if (!img) return null;
@@ -1950,6 +2159,11 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(img, 0, 0, W, H);
+
+    const overlayText = String(p.overlayText || '').trim();
+    if (overlayText && p.overlayBefore !== false) {
+      drawImageOverlay(ctx, W, H, p);
+    }
 
     let canvas = base.canvas;
     const distort = p.distort / 100;
@@ -1972,6 +2186,9 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
         cell: Math.max(4, Math.round(Math.max(W, H) / 110))
       }
     });
+    if (overlayText && p.overlayBefore === false) {
+      drawImageOverlay(canvas.getContext('2d'), W, H, p);
+    }
     return canvas;
   }
 
@@ -2068,7 +2285,14 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
       sliders,
       imgName: state.imgName,
       imgDemo: !!state.imgDemo,
-      bgName: state.bgName
+      bgName: state.bgName,
+      imgText: $('imgText').value,
+      imgFont: $('imgFontSelect').value,
+      imgTextPos: $('imgTextPos').value,
+      imgTextColor: $('imgTextColor').value,
+      imgTextSize: $('imgTextSize').value,
+      imgTextAutoWrap: $('imgTextAutoWrap').checked,
+      imgTextBefore: $('imgTextBefore').checked
     };
   }
 
@@ -2100,6 +2324,13 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
     if (typeof saved.bg === 'string' && hasOption($('bgSelect'), saved.bg)) $('bgSelect').value = saved.bg;
     if (typeof saved.autoWrap === 'boolean') $('autoWrap').checked = saved.autoWrap;
     if (typeof saved.imgSize === 'string' && hasOption($('imgSize'), saved.imgSize)) $('imgSize').value = saved.imgSize;
+    if (typeof saved.imgText === 'string') $('imgText').value = saved.imgText;
+    if (typeof saved.imgFont === 'string' && hasOption($('imgFontSelect'), saved.imgFont)) $('imgFontSelect').value = saved.imgFont;
+    if (typeof saved.imgTextPos === 'string' && hasOption($('imgTextPos'), saved.imgTextPos)) $('imgTextPos').value = saved.imgTextPos;
+    if (typeof saved.imgTextColor === 'string' && /^#[0-9a-f]{6}$/i.test(saved.imgTextColor)) $('imgTextColor').value = saved.imgTextColor;
+    if (saved.imgTextSize !== undefined && saved.imgTextSize !== null) setSlider('imgTextSize', saved.imgTextSize);
+    if (typeof saved.imgTextAutoWrap === 'boolean') $('imgTextAutoWrap').checked = saved.imgTextAutoWrap;
+    if (typeof saved.imgTextBefore === 'boolean') $('imgTextBefore').checked = saved.imgTextBefore;
     const sliders = saved.sliders || {};
     TEXT_SLIDER_IDS.concat(IMAGE_SLIDER_IDS).forEach((id) => {
       if (sliders[id] !== undefined && sliders[id] !== null) setSlider(id, sliders[id]);
@@ -2242,7 +2473,14 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
       blur: Number($('imgBlur').value),
       contrast: Number($('imgContrast').value),
       elastic: Number($('imgElastic').value),
-      chromatic: Number($('imgChromatic').value)
+      chromatic: Number($('imgChromatic').value),
+      overlayText: $('imgText').value,
+      overlayFont: $('imgFontSelect').value,
+      overlayTextPos: $('imgTextPos').value,
+      overlayTextColor: $('imgTextColor').value,
+      overlayTextSize: Number($('imgTextSize').value),
+      overlayAutoWrap: $('imgTextAutoWrap').checked,
+      overlayBefore: $('imgTextBefore').checked
     };
   }
 
@@ -2331,7 +2569,8 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
         }
         commitCanvas(canvas);
         const name = state.imgName ? state.imgName.slice(0, 22) : '本地图片';
-        setMeta(`${canvas.width} × ${canvas.height} px · 种子 ${seed} · 图片「${name}」`);
+        const overlayShown = (p.overlayText || '').trim().replace(/\s*\n\s*/g, ' / ').slice(0, 22);
+        setMeta(`${canvas.width} × ${canvas.height} px · 种子 ${seed} · 图片「${name}」${overlayShown ? ' · 文字「' + overlayShown + '」' : ''}`);
         $('btnDownload').disabled = false;
         setStatus('已生成，可下载');
       }
@@ -2595,6 +2834,14 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.
     $('btnDemo').addEventListener('click', () => loadDemo(true));
     $('imgSize').addEventListener('change', render);
     IMAGE_SLIDER_IDS.forEach(bindSlider);
+    $('imgText').addEventListener('input', debounce(render, 200));
+    $('imgFontSelect').addEventListener('change', render);
+    $('imgTextPos').addEventListener('change', render);
+    $('imgTextColor').addEventListener('input', debounce(render, 80));
+    $('imgTextColor').addEventListener('change', render);
+    $('imgTextAutoWrap').addEventListener('change', render);
+    $('imgTextBefore').addEventListener('change', render);
+    bindSlider('imgTextSize');
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') saveStateNow();

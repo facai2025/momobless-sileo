@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0b1020" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -163,6 +163,59 @@
             <option value="1024">1024 px</option>
           </select>
         </div>
+        <details class="advanced" open>
+          <summary>在图片上叠加文字（可选）</summary>
+          <div class="adv-body">
+            <p class="adv-hint">文字默认会先画到图片上，再和图片一起做扰动（文字也会被扰动）；取消“文字也参与扰动”则文字最后再画，保持清晰。文字内容支持手动换行，超出图片宽度会自动换行，并按图片尺寸等比缩放。</p>
+            <div class="field">
+              <label for="imgText">文字内容（支持多行，可留空）</label>
+              <textarea id="imgText" rows="2" maxlength="80" autocomplete="off" spellcheck="false" placeholder="例如：仅限内部使用 / 我的照片"></textarea>
+              <label class="check" for="imgTextAutoWrap">
+                <input id="imgTextAutoWrap" type="checkbox" checked />
+                <span>自动换行（超宽时自动分行）</span>
+              </label>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="imgFontSelect">字体</label>
+                <select id="imgFontSelect">
+                  <option value="Microsoft YaHei">微软雅黑</option>
+                  <option value="SimHei">黑体</option>
+                  <option value="KaiTi">楷体</option>
+                  <option value="SimSun">宋体</option>
+                  <option value="Arial">Arial</option>
+                  <option value="Consolas">Consolas（等宽）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="imgTextPos">位置</label>
+                <select id="imgTextPos">
+                  <option value="top-left">左上</option>
+                  <option value="top-center">顶部居中</option>
+                  <option value="top-right">右上</option>
+                  <option value="center">居中</option>
+                  <option value="bottom-left">左下</option>
+                  <option value="bottom-center" selected>底部居中</option>
+                  <option value="bottom-right">右下</option>
+                </select>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="imgTextColor">文字颜色</label>
+                <input id="imgTextColor" type="color" value="#ffffff" />
+              </div>
+              <div class="slider">
+                <label for="imgTextSize">文字大小 <output id="imgTextSizeOut">48</output></label>
+                <input id="imgTextSize" type="range" min="12" max="96" step="1" value="48" />
+              </div>
+            </div>
+            <label class="check" for="imgTextBefore">
+              <input id="imgTextBefore" type="checkbox" checked />
+              <span>文字也参与图片扰动（取消后文字保持清晰）</span>
+            </label>
+          </div>
+        </details>
         <div class="slider">
           <label for="imgNoise">噪点强度 <output id="imgNoiseOut">35</output></label>
           <input id="imgNoise" type="range" min="0" max="100" step="1" value="35" />

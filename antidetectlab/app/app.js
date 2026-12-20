@@ -4,6 +4,34 @@
   const $ = (id) => document.getElementById(id);
 
   /* ------------------------------------------------------------------ *
+   *  iOS 防双击放大（兜底）
+   *  某些 iOS 版本会无视 viewport 的 user-scalable=no，也不完全遵守
+   *  touch-action。这里再拦截一次同一位置的快速双击，避免 WebClip 页面
+   *  被误放大；输入框/文本域/下拉框不拦截，保留正常输入和文本选择。
+   * ------------------------------------------------------------------ */
+  (function preventDoubleTapZoom() {
+    let lastTapAt = 0;
+    let lastTapX = 0;
+    let lastTapY = 0;
+    document.addEventListener('touchend', (event) => {
+      if (event.touches && event.touches.length) return;
+      const touch = event.changedTouches && event.changedTouches[0];
+      if (!touch) return;
+      const target = event.target;
+      const tag = target && target.tagName ? target.tagName.toUpperCase() : '';
+      const isEditable = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      const now = Date.now();
+      const near = Math.abs(touch.clientX - lastTapX) <= 30 && Math.abs(touch.clientY - lastTapY) <= 30;
+      if (!isEditable && near && now - lastTapAt <= 300) {
+        event.preventDefault();
+      }
+      lastTapAt = now;
+      lastTapX = touch.clientX;
+      lastTapY = touch.clientY;
+    }, { passive: false });
+  })();
+
+  /* ------------------------------------------------------------------ *
    *  随机数：mulberry32 + Box-Muller 高斯
    * ------------------------------------------------------------------ */
   let rand = Math.random;
@@ -1158,6 +1186,102 @@
     return c;
   }
 
+  function isLightHexColor(color) {
+    const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(color || '').trim());
+    if (!m) return true;
+    let h = m[1];
+    if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+    const r = parseInt(h.slice(0, 2), 16);
+    const g = parseInt(h.slice(2, 4), 16);
+    const b = parseInt(h.slice(4, 6), 16);
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) > 150;
+  }
+
+  function wrapOverlayLines(ctx, text, autoWrap, maxWidth) {
+    const lines = [];
+    String(text).replace(/\r/g, '').split('\n').forEach((para) => {
+      if (!para) {
+        lines.push('');
+        return;
+      }
+      if (!autoWrap) {
+        lines.push(para);
+        return;
+      }
+      let line = '';
+      Array.from(para).forEach((ch) => {
+        const next = line + ch;
+        if (line && ctx.measureText(next).width > maxWidth) {
+          lines.push(line);
+          line = /\s/.test(ch) ? '' : ch;
+        } else {
+          line = next;
+        }
+      });
+      if (line) lines.push(line);
+      else if (!line && !lines.length) lines.push('');
+    });
+    return lines.length ? lines : [''];
+  }
+
+  function drawImageOverlay(ctx, W, H, p) {
+    const text = String(p.overlayText || '').trim();
+    if (!text) return;
+
+    const family = p.overlayFont || 'Microsoft YaHei';
+    const fontStack = `"${family}", "Microsoft YaHei", "PingFang SC", "Arial", sans-serif`;
+    const maxSide = Math.max(W, H);
+    let fontSize = Math.max(10, Number(p.overlayTextSize || 48) * (maxSide / 768));
+    const margin = Math.max(12, Math.min(W, H) * 0.055);
+    const maxWidth = Math.max(20, W - margin * 2);
+    const maxHeight = Math.max(20, H - margin * 2);
+    const autoWrap = p.overlayAutoWrap !== false;
+
+    let lines = [];
+    let lineWidth = 0;
+    let lineHeight = 0;
+    let blockHeight = 0;
+    for (let i = 0; i < 24; i++) {
+      ctx.font = `800 ${fontSize}px ${fontStack}`;
+      lines = wrapOverlayLines(ctx, text, autoWrap, maxWidth);
+      lineWidth = 0;
+      lines.forEach((line) => {
+        lineWidth = Math.max(lineWidth, ctx.measureText(line).width);
+      });
+      lineHeight = fontSize * 1.18;
+      blockHeight = lines.length * lineHeight;
+      if ((lineWidth <= maxWidth && blockHeight <= maxHeight) || fontSize <= 10) break;
+      fontSize *= 0.88;
+    }
+
+    const pos = p.overlayTextPos || 'bottom-center';
+    const align = pos.indexOf('left') !== -1 ? 'left' : pos.indexOf('right') !== -1 ? 'right' : 'center';
+    const x = align === 'left' ? margin : align === 'right' ? W - margin : W / 2;
+    let top;
+    if (pos.indexOf('top') === 0) top = margin;
+    else if (pos === 'center') top = (H - blockHeight) / 2;
+    else top = H - margin - blockHeight;
+
+    const fill = p.overlayTextColor || '#ffffff';
+    const outline = isLightHexColor(fill) ? 'rgba(0, 0, 0, 0.92)' : 'rgba(255, 255, 255, 0.92)';
+
+    ctx.save();
+    ctx.font = `800 ${fontSize}px ${fontStack}`;
+    ctx.textAlign = align;
+    ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = Math.max(2, fontSize * 0.13);
+    ctx.strokeStyle = outline;
+    ctx.fillStyle = fill;
+    lines.forEach((line, idx) => {
+      if (!line) return;
+      const y = top + lineHeight * (idx + 0.5);
+      ctx.strokeText(line, x, y);
+      ctx.fillText(line, x, y);
+    });
+    ctx.restore();
+  }
+
   function renderImage(p) {
     const img = state.img;
     if (!img) return null;
@@ -1173,6 +1297,11 @@
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(img, 0, 0, W, H);
+
+    const overlayText = String(p.overlayText || '').trim();
+    if (overlayText && p.overlayBefore !== false) {
+      drawImageOverlay(ctx, W, H, p);
+    }
 
     let canvas = base.canvas;
     const distort = p.distort / 100;
@@ -1195,6 +1324,9 @@
         cell: Math.max(4, Math.round(Math.max(W, H) / 110))
       }
     });
+    if (overlayText && p.overlayBefore === false) {
+      drawImageOverlay(canvas.getContext('2d'), W, H, p);
+    }
     return canvas;
   }
 
@@ -1291,7 +1423,14 @@
       sliders,
       imgName: state.imgName,
       imgDemo: !!state.imgDemo,
-      bgName: state.bgName
+      bgName: state.bgName,
+      imgText: $('imgText').value,
+      imgFont: $('imgFontSelect').value,
+      imgTextPos: $('imgTextPos').value,
+      imgTextColor: $('imgTextColor').value,
+      imgTextSize: $('imgTextSize').value,
+      imgTextAutoWrap: $('imgTextAutoWrap').checked,
+      imgTextBefore: $('imgTextBefore').checked
     };
   }
 
@@ -1323,6 +1462,13 @@
     if (typeof saved.bg === 'string' && hasOption($('bgSelect'), saved.bg)) $('bgSelect').value = saved.bg;
     if (typeof saved.autoWrap === 'boolean') $('autoWrap').checked = saved.autoWrap;
     if (typeof saved.imgSize === 'string' && hasOption($('imgSize'), saved.imgSize)) $('imgSize').value = saved.imgSize;
+    if (typeof saved.imgText === 'string') $('imgText').value = saved.imgText;
+    if (typeof saved.imgFont === 'string' && hasOption($('imgFontSelect'), saved.imgFont)) $('imgFontSelect').value = saved.imgFont;
+    if (typeof saved.imgTextPos === 'string' && hasOption($('imgTextPos'), saved.imgTextPos)) $('imgTextPos').value = saved.imgTextPos;
+    if (typeof saved.imgTextColor === 'string' && /^#[0-9a-f]{6}$/i.test(saved.imgTextColor)) $('imgTextColor').value = saved.imgTextColor;
+    if (saved.imgTextSize !== undefined && saved.imgTextSize !== null) setSlider('imgTextSize', saved.imgTextSize);
+    if (typeof saved.imgTextAutoWrap === 'boolean') $('imgTextAutoWrap').checked = saved.imgTextAutoWrap;
+    if (typeof saved.imgTextBefore === 'boolean') $('imgTextBefore').checked = saved.imgTextBefore;
     const sliders = saved.sliders || {};
     TEXT_SLIDER_IDS.concat(IMAGE_SLIDER_IDS).forEach((id) => {
       if (sliders[id] !== undefined && sliders[id] !== null) setSlider(id, sliders[id]);
@@ -1465,7 +1611,14 @@
       blur: Number($('imgBlur').value),
       contrast: Number($('imgContrast').value),
       elastic: Number($('imgElastic').value),
-      chromatic: Number($('imgChromatic').value)
+      chromatic: Number($('imgChromatic').value),
+      overlayText: $('imgText').value,
+      overlayFont: $('imgFontSelect').value,
+      overlayTextPos: $('imgTextPos').value,
+      overlayTextColor: $('imgTextColor').value,
+      overlayTextSize: Number($('imgTextSize').value),
+      overlayAutoWrap: $('imgTextAutoWrap').checked,
+      overlayBefore: $('imgTextBefore').checked
     };
   }
 
@@ -1554,7 +1707,8 @@
         }
         commitCanvas(canvas);
         const name = state.imgName ? state.imgName.slice(0, 22) : '本地图片';
-        setMeta(`${canvas.width} × ${canvas.height} px · 种子 ${seed} · 图片「${name}」`);
+        const overlayShown = (p.overlayText || '').trim().replace(/\s*\n\s*/g, ' / ').slice(0, 22);
+        setMeta(`${canvas.width} × ${canvas.height} px · 种子 ${seed} · 图片「${name}」${overlayShown ? ' · 文字「' + overlayShown + '」' : ''}`);
         $('btnDownload').disabled = false;
         setStatus('已生成，可下载');
       }
@@ -1818,6 +1972,14 @@
     $('btnDemo').addEventListener('click', () => loadDemo(true));
     $('imgSize').addEventListener('change', render);
     IMAGE_SLIDER_IDS.forEach(bindSlider);
+    $('imgText').addEventListener('input', debounce(render, 200));
+    $('imgFontSelect').addEventListener('change', render);
+    $('imgTextPos').addEventListener('change', render);
+    $('imgTextColor').addEventListener('input', debounce(render, 80));
+    $('imgTextColor').addEventListener('change', render);
+    $('imgTextAutoWrap').addEventListener('change', render);
+    $('imgTextBefore').addEventListener('change', render);
+    bindSlider('imgTextSize');
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') saveStateNow();
