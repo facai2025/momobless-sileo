@@ -85,3 +85,24 @@ Maintainer: AntiDetectLab
 Installed-Size: 107
 Description: 离线防检测图片生成器（WebClip）：10000 种子池、AI 对抗级强化、风景/建筑伪装背景。
 Icon: https://facai2025.github.io/momobless-sileo/icons/antidetectlab.png
+
+Package: com.amg456.rootless20
+Version: 20.0+revision2
+Architecture: iphoneos-arm64e
+Maintainer: AMG
+Author: AMG
+Section: Tweaks
+Priority: optional
+Depends: firmware (>= 15.0), mobilesubstrate | ellekit, uikittools
+Installed-Size: 14536
+Name: 奔驰工具隐根测试版
+Description: 插件介绍
+ 提供效率清理、全息备份、模拟定位、脚本调用、智能飞行、防越狱检测等工具入口。
+ .
+ 适用环境：RootHide（隐根）越狱。
+Filename: debs/AMG_20.0+revision2_iphoneos-arm64e_RootHide.deb
+Size: 6269814
+MD5sum: 2621797474506e532f7a0071fb281cf9
+SHA1: 19215b439cd922a4556d302224c1793bdc21681b
+SHA256: 9140b76c948bab8f8737eb0195e914f30ffdc6a161635a91a10ce695fb4252df
+SHA512: af1b5eb5509354bcc8fa0f7289d9185c453964bc8824d165800627d299bf9f32c9a154f1cc6349d89d13c2d025e90fe7caadc499e9f5d84ac9e6811766fe0a63

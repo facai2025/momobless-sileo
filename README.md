@@ -17,6 +17,14 @@ https://facai2025.github.io/momobless-sileo/
 
 - `MomoBless (Rootless)` 0.4.9 — arm64 / 无根越狱
 - `MomoBless (RootHide)` 0.4.9 — arm64e / RootHide
+<!-- amg456-roothide-start -->
+## 奔驰工具（隐根版）
+
+- `奔驰工具隐根测试版` 20.0+revision2 — arm64e / RootHide（隐根）
+- 适用于 RootHide 越狱；如果手机上已经装有同一工具的无根版，建议先卸载旧包再安装本包，避免文件冲突。
+- 下载：[AMG_20.0+revision2_iphoneos-arm64e_RootHide.deb](debs/AMG_20.0+revision2_iphoneos-arm64e_RootHide.deb)
+<!-- amg456-roothide-end -->
+
 <!-- antidetectlab-start -->
 ## 防检测图片（iOS WebClip）
 
