@@ -33,14 +33,14 @@ SHA256: 47ef10cfa8aa9137869a0396e1f1688e86da38d1f1774384cc47e4bc1ae27993
 SHA512: dca1e3112ceae9282396f611eb01bfc0405ca06c8fd8b9a0badfad3d650f080a885d8eb1e8faac4c9ea3e603dbf553c73e59d068b26c6328259ef741650e20c3
 
 Package: com.antidetectlab.webclip
-Version: 1.0.1
+Version: 1.0.2
 Architecture: iphoneos-arm
-Filename: debs/antidetectlab-webclip_1.0.1_iphoneos-arm.deb
-Size: 33988
-MD5sum: 25e18959c38537fa24051f769bd700d3
-SHA1: c821623e6e2c0d91b08020ed41e8e1177c540c13
-SHA256: e2dda2bd9ec63ad0460ba785df7c2a297d645bde225bbd96a037e4855033ae85
-SHA512: 3839b34242c184ab0e1999ecbce6949bdddf3502a33d7a92070d50cd558ec1b6bcb87a970496db595f809a420c8d220c3b6a2053edeb2fa94c7f2bb03bf3cf9c
+Filename: debs/antidetectlab-webclip_1.0.2_iphoneos-arm.deb
+Size: 34410
+MD5sum: 6d5742775198a91cee42dbd9b908bde8
+SHA1: 8923f9a20a1370145635c4007744172b8e6f953b
+SHA256: 95c13befedf71120075ae44c5d3d06ce78d4eb1b36d438e6ad800615f0fe8f7f
+SHA512: 2f1db593f9ccffa0c974b35900cbfc5647d1e89871851b6dead09c66f12c10efa04210ec3dbf89946f9773b10c45c9368e4055e325bead41a302cb01483feb4d
 Section: Utilities
 Priority: optional
 Name: 防检测图片 WebClip
@@ -51,14 +51,14 @@ Description: 离线防检测图片生成器（WebClip）：10000 种子池、AI 
 Icon: https://facai2025.github.io/momobless-sileo/icons/antidetectlab.png
 
 Package: com.antidetectlab.webclip
-Version: 1.0.1
+Version: 1.0.2
 Architecture: iphoneos-arm64
-Filename: debs/antidetectlab-webclip_1.0.1_iphoneos-arm64.deb
-Size: 33990
-MD5sum: 01cac1a1f3ca69693bcca0831668accd
-SHA1: 21a8bf68f9034b5aeecd4d05485f18f963c0cd0e
-SHA256: 7cf1b4a741bc530c0394ffcec875cae1e1947a937f0f489afbb0d6f43e75dcf9
-SHA512: a094ba84eb374dc208c015cf0186d4b19cd1744fdcbdbb2f08cba2cddabc9ca71b814cdd4c08b8254d1a54343abf2fc57044db5cf6d7c6b502b5cb0b3df7eff4
+Filename: debs/antidetectlab-webclip_1.0.2_iphoneos-arm64.deb
+Size: 34410
+MD5sum: b61f0a05089c7d431600c19b0930a92a
+SHA1: 047c1d5438189468180aaeb1b0a641a33b319596
+SHA256: 3819d49ee442ce26bc559c347c2e28ca1efd35c4719f8491e26761374e63fb82
+SHA512: 0306125386a7c7f3626526b16f4b8894b495ce40f403665c1d68034a09007c4fff31538d20ed6b510a5445e87991818c2365bffa53da52f47a1ce8ef14d4f4d6
 Section: Utilities
 Priority: optional
 Name: 防检测图片 WebClip
@@ -69,14 +69,14 @@ Description: 离线防检测图片生成器（WebClip）：10000 种子池、AI 
 Icon: https://facai2025.github.io/momobless-sileo/icons/antidetectlab.png
 
 Package: com.antidetectlab.webclip
-Version: 1.0.1
+Version: 1.0.2
 Architecture: iphoneos-arm64e
-Filename: debs/antidetectlab-webclip_1.0.1_iphoneos-arm64e.deb
-Size: 33990
-MD5sum: 92d1eb7596d42227213f017fdb7110d2
-SHA1: 27bcc0844a94a37f353d55cb53729345a5725500
-SHA256: 73e75d2413b8cb1e3bc290857a6eeddd2b153b5646954c0d77249ef8812ee633
-SHA512: 5992dd9045229344114ff3747d57c829826ced68e247a7dfdc587718826c01ac34881977d875fc4150ae6f39dab9f59c4aa36bfc68b898228f69df3c88200875
+Filename: debs/antidetectlab-webclip_1.0.2_iphoneos-arm64e.deb
+Size: 34412
+MD5sum: b1504ec14d3dce8b45f5739fdb97a611
+SHA1: 8ba424e43e29c709c4fb5fcc6322a34a118396f0
+SHA256: c5df16c031144af16a425f6c5ae991d7d3db51c2cc238d7e9ce034965273c942
+SHA512: de1f5baea6cd7b95d93bdf319c7c97e1704a54d6864aa68b3ae3c0b220d08ea430058d0e23b13b202225a98d8527da34e272c899f8332a8be73b52af950b467e
 Section: Utilities
 Priority: optional
 Name: 防检测图片 WebClip

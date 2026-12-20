@@ -20,14 +20,14 @@ https://facai2025.github.io/momobless-sileo/
 <!-- antidetectlab-start -->
 ## 防检测图片（iOS WebClip）
 
-- rootless（iOS 15+）：`debs/antidetectlab-webclip_1.0.1_iphoneos-arm64.deb`
-- RootHide（arm64e）：`debs/antidetectlab-webclip_1.0.1_iphoneos-arm64e.deb`
-- rootful（旧系统）：`debs/antidetectlab-webclip_1.0.1_iphoneos-arm.deb`
+- rootless（iOS 15+）：`debs/antidetectlab-webclip_1.0.2_iphoneos-arm64.deb`
+- RootHide（arm64e）：`debs/antidetectlab-webclip_1.0.2_iphoneos-arm64e.deb`
+- rootful（旧系统）：`debs/antidetectlab-webclip_1.0.2_iphoneos-arm.deb`
 - 免越狱 / 描述文件：[antidetectlab/AntiDetectLab.mobileconfig](antidetectlab/AntiDetectLab.mobileconfig)
 - 离线单文件：[antidetectlab/anti-detect-lab.html](antidetectlab/anti-detect-lab.html)
 - 使用说明：[antidetectlab/README.md](antidetectlab/README.md)
 
-安装后主屏幕出现“防检测图片”（首次打开需联网缓存页面，之后离线可用；后台返回会自动恢复界面）；保存图片时点“保存图片”，然后长按图片 → 存储到照片。
+安装后主屏幕出现“防检测图片”（首次打开需联网缓存页面，之后离线可用；后台返回会自动恢复界面）；安装完成后请在 Sileo 中点击「重启 SpringBoard」。保存图片时点“保存图片”，然后长按图片 → 存储到照片。
 <!-- antidetectlab-end -->
 
 
