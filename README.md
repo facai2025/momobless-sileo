@@ -17,6 +17,19 @@ https://facai2025.github.io/momobless-sileo/
 
 - `MomoBless (Rootless)` 0.4.9 — arm64 / 无根越狱
 - `MomoBless (RootHide)` 0.4.9 — arm64e / RootHide
+<!-- antidetectlab-start -->
+## 防检测图片（iOS WebClip）
+
+- rootless（iOS 15+）：`debs/antidetectlab-webclip_1.0.0_iphoneos-arm64.deb`
+- RootHide（arm64e）：`debs/antidetectlab-webclip_1.0.0_iphoneos-arm64e.deb`
+- rootful（旧系统）：`debs/antidetectlab-webclip_1.0.0_iphoneos-arm.deb`
+- 免越狱 / 描述文件：[antidetectlab/AntiDetectLab.mobileconfig](antidetectlab/AntiDetectLab.mobileconfig)
+- 离线单文件：[antidetectlab/anti-detect-lab.html](antidetectlab/anti-detect-lab.html)
+- 使用说明：[antidetectlab/README.md](antidetectlab/README.md)
+
+安装后主屏幕出现“防检测图片”，点击即可离线使用；保存图片时点“保存图片”，然后长按图片 → 存储到照片。
+<!-- antidetectlab-end -->
+
 
 ## 说明
 
