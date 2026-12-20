@@ -87,25 +87,25 @@ Description: 离线防检测图片生成器（WebClip）：10000 种子池、AI 
 Icon: https://facai2025.github.io/momobless-sileo/icons/antidetectlab.png
 
 Package: com.amg456.rootless20
-Version: 20.0+revision2
+Version: 20.0+revision2+rl1
 Architecture: iphoneos-arm64
 Maintainer: AMG
 Author: AMG
 Section: Tweaks
 Priority: optional
 Depends: firmware (>= 15.0), mobilesubstrate, uikittools
-Installed-Size: 14536
+Installed-Size: 14906
 Name: 奔驰工具普通多巴胺无根测试版
 Description: 插件介绍
  提供效率清理、全息备份、模拟定位、脚本调用、智能飞行、防越狱检测等工具入口。
  .
  适用环境：普通多巴胺无根越狱。
-Filename: debs/AMG_20.0+revision2_iphoneos-arm64_Rootless.deb
-Size: 6277716
-MD5sum: 1e919de2b9c60e55a591ee7354e73e42
-SHA1: 9255a8eab9e6b0acd33b4b2a1d6e11b4b8795888
-SHA256: d59605b386a86515c72fc5060b8d8b01101169f648845ad19a8302a9d442268e
-SHA512: ac9c2d97248e4cb47776a10e2bcafca0169a2e8389f385275ed35d7be5dfe60e9ee85155e9c04ab252bf5fcd123465c3161a6fe28bfb6c0f4fcb874749764ab3
+Filename: debs/AMG_20.0+revision2+rl1_iphoneos-arm64_Rootless.deb
+Size: 6425000
+MD5sum: 2aa0d4f78fb46a78611910d29fec7d51
+SHA1: 421054ace9fd5e1119b6ebd9bd4269a54bef71b2
+SHA256: 36243fd45631d63864687a4dd9b9c83f37b206f79f752d09bf52f4b8432975ba
+SHA512: 792ea40b61743aaf6fdd7bc4ca1c2dd2a2ae5a8d502f16e44c93592bf44daeaa6820468b53a6322e1c79389cc7caed8dc4355913e087c5a3eda241d78e8a874d
 
 Package: com.amg456.rootless20
 Version: 20.0+revision2+rh1
