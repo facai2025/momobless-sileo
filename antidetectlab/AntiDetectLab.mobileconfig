@@ -12,7 +12,7 @@
 			<key>IsRemovable</key>
 			<true/>
 			<key>Label</key>
-			<string>防检测图片</string>
+			<string>AD</string>
 			<key>Precomposed</key>
 			<true/>
 			<key>URL</key>
@@ -132,7 +132,7 @@
 			<key>PayloadDescription</key>
 			<string>离线防检测图片生成器（WebClip）</string>
 			<key>PayloadDisplayName</key>
-			<string>防检测图片</string>
+			<string>AD</string>
 			<key>PayloadIdentifier</key>
 			<string>com.antidetectlab.webclip.payload</string>
 			<key>PayloadType</key>
@@ -144,9 +144,9 @@
 		</dict>
 	</array>
 	<key>PayloadDescription</key>
-	<string>添加“防检测图片”到主屏幕，离线运行，无需电脑或网络。</string>
+	<string>添加“AD”到主屏幕，离线运行，无需电脑或网络。</string>
 	<key>PayloadDisplayName</key>
-	<string>防检测图片 WebClip</string>
+	<string>AD</string>
 	<key>PayloadIdentifier</key>
 	<string>com.antidetectlab.webclip.profile</string>
 	<key>PayloadOrganization</key>
