@@ -15,8 +15,8 @@ https://facai2025.github.io/momobless-sileo/
 
 ## 当前版本
 
-- `MomoBless (Rootless)` 0.5.0 — arm64 / 无根越狱
-- `MomoBless (RootHide)` 0.5.0 — arm64e / RootHide
+- `MomoBless (Rootless)` 0.5.1 — arm64 / 无根越狱
+- `MomoBless (RootHide)` 0.5.1 — arm64e / RootHide
 <!-- amg456-roothide-start -->
 ## 奔驰工具（无根 / 隐根）
 
@@ -43,6 +43,8 @@ https://facai2025.github.io/momobless-sileo/
 ## 说明
 
 - 支持一键向已聊好友发送文字 / 图片祝福。
+- 聊天页新增“一键发图”按钮：从相册选择一张普通图片后自动发送给当前聊天。
+- 红色“祝福”和聊天页“一键发图”悬浮按钮支持按住拖动，位置会记住。
 - 聊天页新增“一键发图”按钮：从相册选择一张普通图片后自动发送给当前聊天。
 - 文字模式有“跳过 handler 群发（测试）”开关；图片模式有“图片最终包同步（测试）”开关。
 - “跳过 handler”直发路径下，本地消息可能显示失败标记，这是绕开 handler 网络回执的测试路径。
