@@ -96,7 +96,7 @@ Icon: https://facai2025.github.io/momobless-sileo/icons/antidetectlab.png
 
 Package: com.momobless
 Name: MomoBless (Rootless)
-Version: 0.5.2
+Version: 0.5.4
 Architecture: iphoneos-arm64
 Section: Tweaks
 Depends: mobilesubstrate (>= 0.9.5000) | ellekit
@@ -104,16 +104,16 @@ Maintainer: MicVoice
 Author: MicVoice
 Installed-Size: 366
 Description: 陌陌已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）；聊天页当前聊天单张普通图片一键发送；悬浮按钮支持拖动
-Filename: debs/MomoBless_0.5.2_iphoneos-arm64_Rootless.deb
-Size: 95032
-MD5sum: 87a5a97878ad0fdeb5e7f084203b219a
-SHA1: d86558587f4aa7c1d59b213e9f53f8a1e68ef380
-SHA256: 5e05b24a94562a8248457803a8bf0992791151328f039367bc4a41b80fb7cbcc
-SHA512: 91428566e7fd9eb0d34e34307253f031127d20c67b13d964eeb19550f36f49449d46d5c5c810429916635cc56f40d5ce7140bfe0614584c5c799d4890c7d3572
+Filename: debs/MomoBless_0.5.4_iphoneos-arm64_Rootless.deb
+Size: 98664
+MD5sum: 8e8c365d0405f30e7b668b97d911881f
+SHA1: 944aefb96bf097ff6bceb529f014074fbdd69910
+SHA256: 3822c7d60839bb27a3dd033dce21fd3e7e0924dd251ee33aca24b033f23ce46a
+SHA512: 1ea346f6acb09bc481bcadb1a89eb704ca5fdc0bd2e8b9bcd9980225f18d072c4b3048c29b6220179c7b068275ac568764584f94d124a49f1df3c9f256c7791c
 
 Package: com.momobless
 Name: MomoBless (RootHide)
-Version: 0.5.2
+Version: 0.5.4
 Architecture: iphoneos-arm64e
 Section: Tweaks
 Depends: mobilesubstrate (>= 0.9.5000) | ellekit
@@ -121,9 +121,9 @@ Maintainer: MicVoice
 Author: MicVoice
 Installed-Size: 366
 Description: 陌陌已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）；聊天页当前聊天单张普通图片一键发送；悬浮按钮支持拖动
-Filename: debs/MomoBless_0.5.2_iphoneos-arm64e_RootHide.deb
-Size: 94998
-MD5sum: 69bbab294395d074805557e56836af3f
-SHA1: 201c09ba80201ee02869b6ed176cf244ee9f5776
-SHA256: 44f755bb7cccddea4973fc6f6ef7d88b3aab6abd41184269947f8e456782d584
-SHA512: 10459265e3d1cf4bc64c0e6276999f4e998f7a4961b5d46ca3fd6859ab1080946762a7ec4910f4e8ae137b719711c35690a3d40cae90582ecb1c3a543fb500eb
+Filename: debs/MomoBless_0.5.4_iphoneos-arm64e_RootHide.deb
+Size: 98580
+MD5sum: 67dc614cc711ea9b24c923f2e0becf61
+SHA1: a2ed64e9fe0bf138b73cddbb1dff68847f0a9dc7
+SHA256: 8cdd4227e62b20985d8e6f9f7a6178dfbd5301f0e74f20f2df3d2ebd56c13af3
+SHA512: ed85b928646b1274711e8df066bbfb429932b4d611a58318fc04de5f0debc3c532cd43eb627039f4055884eccb8a764b624d8cb0b1a3ce42ac6ecf06c606cedf
