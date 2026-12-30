@@ -96,34 +96,34 @@ Icon: https://facai2025.github.io/momobless-sileo/icons/antidetectlab.png
 
 Package: com.momobless
 Name: MomoBless (Rootless)
-Version: 0.5.1
+Version: 0.5.2
 Architecture: iphoneos-arm64
 Section: Tweaks
 Depends: mobilesubstrate (>= 0.9.5000) | ellekit
 Maintainer: MicVoice
 Author: MicVoice
-Installed-Size: 365
+Installed-Size: 366
 Description: 陌陌已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）；聊天页当前聊天单张普通图片一键发送；悬浮按钮支持拖动
-Filename: debs/MomoBless_0.5.1_iphoneos-arm64_Rootless.deb
-Size: 88956
-MD5sum: 67984b890334b84f07a2236f6c1f8c35
-SHA1: 5d31f901641ee4f7e248d1a4a75f6875709870fa
-SHA256: 6f3b166a712ae2d3b3a7f1245d86a2a73915290b20c239f05387136a130592e6
-SHA512: e885f0496992433b0205c3ef329edcbfd66c5e780285be61c8155e1bc4d63e7c2b2b3ce96b66000e2953a8756e68ed93e394e948ff4f8dc7dedb49b351c0aa6b
+Filename: debs/MomoBless_0.5.2_iphoneos-arm64_Rootless.deb
+Size: 95032
+MD5sum: 87a5a97878ad0fdeb5e7f084203b219a
+SHA1: d86558587f4aa7c1d59b213e9f53f8a1e68ef380
+SHA256: 5e05b24a94562a8248457803a8bf0992791151328f039367bc4a41b80fb7cbcc
+SHA512: 91428566e7fd9eb0d34e34307253f031127d20c67b13d964eeb19550f36f49449d46d5c5c810429916635cc56f40d5ce7140bfe0614584c5c799d4890c7d3572
 
 Package: com.momobless
 Name: MomoBless (RootHide)
-Version: 0.5.1
+Version: 0.5.2
 Architecture: iphoneos-arm64e
 Section: Tweaks
 Depends: mobilesubstrate (>= 0.9.5000) | ellekit
 Maintainer: MicVoice
 Author: MicVoice
-Installed-Size: 365
+Installed-Size: 366
 Description: 陌陌已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）；聊天页当前聊天单张普通图片一键发送；悬浮按钮支持拖动
-Filename: debs/MomoBless_0.5.1_iphoneos-arm64e_RootHide.deb
-Size: 88924
-MD5sum: 1614e1f79db7f0e9a92596ee96831e44
-SHA1: 0d147fcff19f4cbc340f371daa56dcd5d2fd4623
-SHA256: aa46163933e50c523e5ce6f56aa98686be66149f6935493ed60c068f8ec6c673
-SHA512: 740da738cb63f67404debec0f6c7acea46c21dde4b1b0a6d9f303ed980eb9d7068dbb9921e8b3a7828c3c15e96b2b32bc63a29f689e2e4604b6d8e6c453ae817
+Filename: debs/MomoBless_0.5.2_iphoneos-arm64e_RootHide.deb
+Size: 94998
+MD5sum: 69bbab294395d074805557e56836af3f
+SHA1: 201c09ba80201ee02869b6ed176cf244ee9f5776
+SHA256: 44f755bb7cccddea4973fc6f6ef7d88b3aab6abd41184269947f8e456782d584
+SHA512: 10459265e3d1cf4bc64c0e6276999f4e998f7a4961b5d46ca3fd6859ab1080946762a7ec4910f4e8ae137b719711c35690a3d40cae90582ecb1c3a543fb500eb
