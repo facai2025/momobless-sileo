@@ -15,8 +15,8 @@ https://facai2025.github.io/momobless-sileo/
 
 ## 当前版本
 
-- `MomoBless (Rootless)` 0.5.4 — arm64 / 无根越狱
-- `MomoBless (RootHide)` 0.5.4 — arm64e / RootHide
+- `MomoBless (Rootless)` 0.5.6 — arm64 / 无根越狱
+- `MomoBless (RootHide)` 0.5.6 — arm64e / RootHide
 <!-- amg456-roothide-start -->
 ## 奔驰工具（无根 / 隐根）
 

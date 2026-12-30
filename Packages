@@ -96,34 +96,34 @@ Icon: https://facai2025.github.io/momobless-sileo/icons/antidetectlab.png
 
 Package: com.momobless
 Name: MomoBless (Rootless)
-Version: 0.5.4
+Version: 0.5.6
 Architecture: iphoneos-arm64
 Section: Tweaks
 Depends: mobilesubstrate (>= 0.9.5000) | ellekit
 Maintainer: MicVoice
 Author: MicVoice
-Installed-Size: 366
+Installed-Size: 367
 Description: 陌陌已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）；聊天页当前聊天单张普通图片一键发送；悬浮按钮支持拖动
-Filename: debs/MomoBless_0.5.4_iphoneos-arm64_Rootless.deb
-Size: 98664
-MD5sum: 8e8c365d0405f30e7b668b97d911881f
-SHA1: 944aefb96bf097ff6bceb529f014074fbdd69910
-SHA256: 3822c7d60839bb27a3dd033dce21fd3e7e0924dd251ee33aca24b033f23ce46a
-SHA512: 1ea346f6acb09bc481bcadb1a89eb704ca5fdc0bd2e8b9bcd9980225f18d072c4b3048c29b6220179c7b068275ac568764584f94d124a49f1df3c9f256c7791c
+Filename: debs/MomoBless_0.5.6_iphoneos-arm64_Rootless.deb
+Size: 101664
+MD5sum: 05be011544a3abe59a47e36fd9e70f69
+SHA1: bc110c073b18a76441782351b569a99147178559
+SHA256: 516f7ba393208df6933dd28bf7e55a63cffb2d560085cf1a28dd16db5c057e0e
+SHA512: 309c90b2d8b13dd6932344b7a1dfd03735fe02cdca37638b60a87bec71afd847e7b6fa186f5452f2ceea67f205ac4f60d09f4ef36c235881d055b752b22ba5f4
 
 Package: com.momobless
 Name: MomoBless (RootHide)
-Version: 0.5.4
+Version: 0.5.6
 Architecture: iphoneos-arm64e
 Section: Tweaks
 Depends: mobilesubstrate (>= 0.9.5000) | ellekit
 Maintainer: MicVoice
 Author: MicVoice
-Installed-Size: 366
+Installed-Size: 367
 Description: 陌陌已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）；聊天页当前聊天单张普通图片一键发送；悬浮按钮支持拖动
-Filename: debs/MomoBless_0.5.4_iphoneos-arm64e_RootHide.deb
-Size: 98580
-MD5sum: 67dc614cc711ea9b24c923f2e0becf61
-SHA1: a2ed64e9fe0bf138b73cddbb1dff68847f0a9dc7
-SHA256: 8cdd4227e62b20985d8e6f9f7a6178dfbd5301f0e74f20f2df3d2ebd56c13af3
-SHA512: ed85b928646b1274711e8df066bbfb429932b4d611a58318fc04de5f0debc3c532cd43eb627039f4055884eccb8a764b624d8cb0b1a3ce42ac6ecf06c606cedf
+Filename: debs/MomoBless_0.5.6_iphoneos-arm64e_RootHide.deb
+Size: 101568
+MD5sum: efe0b6c9f613711c24d12801e09b22b6
+SHA1: 19efa7a200758f5c2de3d012b7dce9d4d4931511
+SHA256: 71deabedd328480052418a309050d62a3b2dc5bbc9774cda988855212c9865b9
+SHA512: fa756ccbf97dfa3853e346eda6d1458b8a52fbdcf472730b67b3438e9b43dc1e031fca3c79fe7ab4e42190959b0e586ebb065527d41c7fa08970e444484be8a5
