@@ -96,7 +96,7 @@ Icon: https://facai2025.github.io/momobless-sileo/icons/antidetectlab.png
 
 Package: com.momobless
 Name: MomoBless (Rootless)
-Version: 0.5.6
+Version: 0.5.7
 Architecture: iphoneos-arm64
 Section: Tweaks
 Depends: mobilesubstrate (>= 0.9.5000) | ellekit
@@ -104,16 +104,16 @@ Maintainer: MicVoice
 Author: MicVoice
 Installed-Size: 367
 Description: 陌陌已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）；聊天页当前聊天单张普通图片一键发送；悬浮按钮支持拖动
-Filename: debs/MomoBless_0.5.6_iphoneos-arm64_Rootless.deb
-Size: 101664
-MD5sum: 05be011544a3abe59a47e36fd9e70f69
-SHA1: bc110c073b18a76441782351b569a99147178559
-SHA256: 516f7ba393208df6933dd28bf7e55a63cffb2d560085cf1a28dd16db5c057e0e
-SHA512: 309c90b2d8b13dd6932344b7a1dfd03735fe02cdca37638b60a87bec71afd847e7b6fa186f5452f2ceea67f205ac4f60d09f4ef36c235881d055b752b22ba5f4
+Filename: debs/MomoBless_0.5.7_iphoneos-arm64_Rootless.deb
+Size: 101762
+MD5sum: b1401dfb9aa09f64de7a566f76488f98
+SHA1: cc656f9a0ac852a1fcec2a5e3ffd5ff945c28790
+SHA256: 8031d06e2ee215ae281d69ec3e578e1f5d8fbb6f48b22d8d52c8208105436e9f
+SHA512: 7018fec5a994cdfb1f77599c2e26258c89a3c03f316784b544566baa29be6856269a13f2437714ff4deb131e7e09ffa4aeab9629ea9e98ca9e30336c9f0fe99a
 
 Package: com.momobless
 Name: MomoBless (RootHide)
-Version: 0.5.6
+Version: 0.5.7
 Architecture: iphoneos-arm64e
 Section: Tweaks
 Depends: mobilesubstrate (>= 0.9.5000) | ellekit
@@ -121,9 +121,9 @@ Maintainer: MicVoice
 Author: MicVoice
 Installed-Size: 367
 Description: 陌陌已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）；聊天页当前聊天单张普通图片一键发送；悬浮按钮支持拖动
-Filename: debs/MomoBless_0.5.6_iphoneos-arm64e_RootHide.deb
-Size: 101568
-MD5sum: efe0b6c9f613711c24d12801e09b22b6
-SHA1: 19efa7a200758f5c2de3d012b7dce9d4d4931511
-SHA256: 71deabedd328480052418a309050d62a3b2dc5bbc9774cda988855212c9865b9
-SHA512: fa756ccbf97dfa3853e346eda6d1458b8a52fbdcf472730b67b3438e9b43dc1e031fca3c79fe7ab4e42190959b0e586ebb065527d41c7fa08970e444484be8a5
+Filename: debs/MomoBless_0.5.7_iphoneos-arm64e_RootHide.deb
+Size: 101666
+MD5sum: 77f2d93b8e62f8b69b89587e0ea37a5c
+SHA1: 2c68e1681eaa44c6053511905ffa27276c8804e9
+SHA256: ada9352966eb49d49af7cfe9b87121c645e19bd18ae55ad0c3f735be07891779
+SHA512: 7bc12047d19315496a05bb7acead0f78918849e4fa9b2b2e0ee274af35a5657955bd64d1a192dfb182b5febc290216327b6b2dd0a8b81ba62a8ae79f90a6a110
