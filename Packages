@@ -95,8 +95,25 @@ Description: 离线防检测图片生成器（WebClip）：10000 种子池、AI 
 Icon: https://facai2025.github.io/momobless-sileo/icons/antidetectlab.png
 
 Package: com.momobless
+Name: MomoBless (RootHide)
+Version: 1.2.0
+Architecture: iphoneos-arm64e
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000) | ellekit
+Maintainer: MicVoice
+Author: MicVoice
+Installed-Size: 361
+Description: 陌陌任意表情附带自定义可点击链接（安卓点击/苹果双击，单条消息双端兼容）；已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）；聊天页当前聊天单张普通图片一键发送；悬浮按钮支持拖动
+Filename: debs/MomoBless_1.2.0_iphoneos-arm64e_RootHide.deb
+Size: 95628
+MD5sum: 29adf29bd6cd9b7520d658f999bc4e05
+SHA1: 1e644b8af4b3669d1f8fe7bdb889a011aae55874
+SHA256: 5ba24e9de456493324f7e8955cbc10ded9b2c95ab4d90d4ed3c8a4a871c7d970
+SHA512: 400c43f3681f2929565fffcef5e5cc680238604f5cc64dc5494ecbe3fb9e949f27948a6d65d882d344cbbdf5bbd359d6e50e34742ff8914a66ece115f1eade14
+
+Package: com.momobless
 Name: MomoBless (Rootless)
-Version: 1.1.1
+Version: 1.2.0
 Architecture: iphoneos-arm64
 Section: Tweaks
 Depends: mobilesubstrate (>= 0.9.5000) | ellekit
@@ -104,26 +121,9 @@ Maintainer: MicVoice
 Author: MicVoice
 Installed-Size: 367
 Description: 陌陌任意表情附带自定义可点击链接（安卓点击/苹果双击，单条消息双端兼容）；已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）；聊天页当前聊天单张普通图片一键发送；悬浮按钮支持拖动
-Filename: debs/MomoBless_1.1.1_iphoneos-arm64_Rootless.deb
-Size: 95502
-MD5sum: e74f91285f59651064b94865c6f9bda7
-SHA1: f0b10307c5c190a4ae973561c2ff6a8912953045
-SHA256: 5bda9093bf0f08e8bb65502efdb72711f89d92d9ce9aaa341eb02534c8f52e7c
-SHA512: 6eceeb3c9a280da5b3e0e59e797190689ee61ba18645175811fb02ed76708332ca51bd20289a7acb27e61ef9be2c12aef654e0df700e94401632575ed1bbe62c
-
-Package: com.momobless
-Name: MomoBless (RootHide)
-Version: 1.1.9
-Architecture: iphoneos-arm64e
-Section: Tweaks
-Depends: mobilesubstrate (>= 0.9.5000) | ellekit
-Maintainer: MicVoice
-Author: MicVoice
-Installed-Size: 362
-Description: 陌陌任意表情附带自定义可点击链接（安卓点击/苹果双击，单条消息双端兼容）；已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）；聊天页当前聊天单张普通图片一键发送；悬浮按钮支持拖动
-Filename: debs/MomoBless_1.1.9_iphoneos-arm64e_RootHide.deb
-Size: 97202
-MD5sum: 6d4c5006dac5848cbe5a6788d8a0f7c1
-SHA1: 72d92886fa04f8c9006e591d6878c9713c75ef5d
-SHA256: c88b3d6edfc8ed03775a188c1a4673a04abcf7b48e0c0a1005ee109a632bc5da
-SHA512: 2e5fb57096f2505c9c3d04dc466fc51bacf5961ee1d19efa2c91b192013d6ede8f71ea2e71a2871be8c8c5f44497e41536acd37c931f0cdc370729df1fe39e95
+Filename: debs/MomoBless_1.2.0_iphoneos-arm64_Rootless.deb
+Size: 95656
+MD5sum: bec3704589978f25a20cfbe5b4648be2
+SHA1: 7b13e1ff013d2e4b0bc88fed2022dad3c2f56ca7
+SHA256: 455418bcacf1fc48b4b977e5a6d328adad9eef5f3edd1ed79fce69f2f5ce5c02
+SHA512: d88d2769cd26041b86a19d1826e5e6a57c1d0bffcff709ea6ba1c9d89c201e37ad508360cd6a3b7e2a19e256f7c8b04a84c70f220dba32ff7842331f644ad4a4
