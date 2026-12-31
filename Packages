@@ -113,7 +113,7 @@ SHA512: 6eceeb3c9a280da5b3e0e59e797190689ee61ba18645175811fb02ed76708332ca51bd20
 
 Package: com.momobless
 Name: MomoBless (RootHide)
-Version: 1.1.6
+Version: 1.1.7
 Architecture: iphoneos-arm64e
 Section: Tweaks
 Depends: mobilesubstrate (>= 0.9.5000) | ellekit
@@ -121,9 +121,9 @@ Maintainer: MicVoice
 Author: MicVoice
 Installed-Size: 362
 Description: 陌陌任意表情附带自定义可点击链接（安卓点击/苹果双击，单条消息双端兼容）；已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）；聊天页当前聊天单张普通图片一键发送；悬浮按钮支持拖动
-Filename: debs/MomoBless_1.1.6_iphoneos-arm64e_RootHide.deb
-Size: 96478
-MD5sum: 126044521ca18707c77b3afe0cab175c
-SHA1: 629eec2bbfaa04a3a2889dcdf85d5805bc60dcd3
-SHA256: 695bddbc957273f02230e2c7724f80d3441fe9d8b2abf83f47308ae9e8ba4840
-SHA512: 95e90057262540a55219b10d7b79ab3553ac41f1d1f4f6c354aa9c9d079162bd7d759f73b03fab4a19df5eba168b9f5c83d49e17cdf519d958bb008e3a1f4fe0
+Filename: debs/MomoBless_1.1.7_iphoneos-arm64e_RootHide.deb
+Size: 96990
+MD5sum: 2a989fad520590c1c5cd215eb09747cb
+SHA1: ca0fce9f23bb22f9642834cbd9f3cdbde3f9b0a1
+SHA256: 41b1187e33fae10067e212c056b5106486dd375e6b481809a8c5f590be40127a
+SHA512: 12abda2cf63878b3d7927186c31b346b19f49870046dbaf3cb852d115130b61fec9e121a22863334d3204cb55375f1b9e6ce58f95dc4d067f28ad384f78abaa0
