@@ -96,34 +96,34 @@ Icon: https://facai2025.github.io/momobless-sileo/icons/antidetectlab.png
 
 Package: com.momobless
 Name: MomoBless (Rootless)
-Version: 1.2.0
+Version: 1.3.0
 Architecture: iphoneos-arm64
 Section: Tweaks
 Depends: mobilesubstrate (>= 0.9.5000) | ellekit
 Maintainer: MicVoice
 Author: MicVoice
-Installed-Size: 423
-Description: 陌陌任意表情附带自定义可点击链接（安卓点击/苹果双击，单条消息双端兼容）；已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）；聊天页当前聊天单张普通图片一键发送；支持联网卡密授权（整个插件，一卡一设备）
-Filename: debs/MomoBless_1.2.0_iphoneos-arm64_Rootless.deb
-Size: 115734
-MD5sum: 7650f9e718f3af63a8718d2c45873772
-SHA1: 5bef1abfe698f6bf636bf4dea6af01289172e399
-SHA256: a798b9065e9700e97e162ceb0c817544a9d0e566833731f9f75abea6d9aa2df2
-SHA512: d27273cdf8c3c1c7403304ec28c3e1ee966a425b0e2cab67d477d6f5f62ce339ceeea1b13fd9078f273554cc2362be79370aae1c889c6f8932ca9f3605de2702
+Installed-Size: 422
+Description: 陌陌任意表情附带自定义可点击链接（安卓点击/苹果双击，单条消息双端兼容）；已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）；聊天页当前聊天单张普通图片一键发送；支持联网卡密授权（整个插件，不绑定设备，输入一次后本机记住）
+Filename: debs/MomoBless_1.3.0_iphoneos-arm64_Rootless.deb
+Size: 117020
+MD5sum: 451fb798762a3857bb8323494a4fd142
+SHA1: 73da11b1a2c7fe935c8deadd781b30cd62c904ed
+SHA256: f60af089961df9859b708b78e099a7ae6d6c1542da696d7fa41c85ba8bf06d43
+SHA512: 76222281f635dffc9ca6abfa5583cb5a1adc7b3ef4793dd58008a5fa1f875cc7d0e171361f36cbf4a5ef18a3827b7eb53bd4ebbc389e145852def721bc6e7ea7
 
 Package: com.momobless
 Name: MomoBless (RootHide)
-Version: 1.2.0
+Version: 1.3.0
 Architecture: iphoneos-arm64e
 Section: Tweaks
 Depends: mobilesubstrate (>= 0.9.5000) | ellekit
 Maintainer: MicVoice
 Author: MicVoice
-Installed-Size: 423
-Description: 陌陌任意表情附带自定义可点击链接（安卓点击/苹果双击，单条消息双端兼容）；已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）；聊天页当前聊天单张普通图片一键发送；支持联网卡密授权（整个插件，一卡一设备）
-Filename: debs/MomoBless_1.2.0_iphoneos-arm64e_RootHide.deb
-Size: 115702
-MD5sum: 0f5548498c95daaf433ed78be4e1e771
-SHA1: d1dac0ff4b26510355630b408dbc88a518f612cf
-SHA256: e5340537200951edd19a409d0e77f79f1719142832d5649fbf3fdaff1c466edc
-SHA512: e5214449de58d60f6214421b77c57dcd5017082744dddd432b16a32b1e6700fe501bf0c71996f8226dd99d843450bafaf2b17de7ead2a65263cf14892ee56aa7
+Installed-Size: 422
+Description: 陌陌任意表情附带自定义可点击链接（安卓点击/苹果双击，单条消息双端兼容）；已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）；聊天页当前聊天单张普通图片一键发送；支持联网卡密授权（整个插件，不绑定设备，输入一次后本机记住）
+Filename: debs/MomoBless_1.3.0_iphoneos-arm64e_RootHide.deb
+Size: 116982
+MD5sum: 5f3a3fc00b0942f033f91670b9df6135
+SHA1: ff8147853ee878ab04226520edb62c2b9d9c59c9
+SHA256: c14ee9dbb7163dcbb534af29018a2101c1d449c4ade3dbc8eb6b0a17cd3119f9
+SHA512: b9df4bccca4ceba8c376d1c5e3ec6beb4083bb896427ac9e731a6e50e221e3c01dfbf8d45f1f6eb219445775e86abe23ac94cf11d80a06fc09d6e851eac66914
