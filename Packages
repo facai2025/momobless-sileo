@@ -127,3 +127,37 @@ MD5sum: e83447e2005067eefcec2395d45652a2
 SHA1: 2a5ce4c5d88c2344e59ea4fe926ab19231daf220
 SHA256: ee21392cfdcaf10ddfe99082683e5fb00e00856eb830fa8e69ee78c94e95dfaf
 SHA512: 4f60bd9e3b8f18bba1b42bcd650041c538bc44a10ff12d5a3b3ccad472a2a90e048853e2407509939458a0d3ce8c3a77ef06db1a92b036b4dbfa13df1c501ecf
+
+Package: com.momocustomheight
+Name: 陌陌自定义身高 (RootHide)
+Version: 1.0.0
+Architecture: iphoneos-arm64e
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000) | ellekit
+Maintainer: MicVoice
+Author: MicVoice
+Installed-Size: 207
+Description: 陌陌自定义身高，支持设置 9 位或 10 位数字并保存到服务器；在“编辑资料”页右下角点击“改身高”输入。
+Filename: debs/MomoCustomHeight_1.0.0_iphoneos-arm64e_RootHide.deb
+Size: 26476
+MD5sum: 6fa00205201c271a5169c425b633784e
+SHA1: 7ab692a3f6ecfa3b0a447232bf0ef8781dcc84af
+SHA256: 600a01f8582bbc1a0e47ac195dacd98d4db87b66647f14beb6533a05a27c95f2
+SHA512: 59a79ad4b849659703dfb57fb8aad75f7e60885fd5a17e94f46b919e2e6fc138b89fce83fb7ec67ef178fae367875b2130c4dffb4a10de52fb57deaa0b9255dc
+
+Package: com.momocustomheight
+Name: 陌陌自定义身高 (Rootless)
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000) | ellekit
+Maintainer: MicVoice
+Author: MicVoice
+Installed-Size: 228
+Description: 陌陌自定义身高，支持设置 9 位或 10 位数字并保存到服务器；在“编辑资料”页右下角点击“改身高”输入。
+Filename: debs/MomoCustomHeight_1.0.0_iphoneos-arm64_Rootless.deb
+Size: 26672
+MD5sum: 14e10282f4cc323b8e7d596d0a7ac77f
+SHA1: d8e30b7df1df9c93d812b6b90e0979a7d7643b82
+SHA256: 5741bc378ea26898dc9fb9b2484df0bd452ac664c889150a4968488e0cea611c
+SHA512: f69662d71b2e07fc9f0c0017715179748f140c78f2bb562a4c1be3eec99c3966e36f007b72cf0027ebd4166d9ec1628a51c4d59a7346ddb0443a8f72115f8d2e

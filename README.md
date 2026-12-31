@@ -19,6 +19,16 @@ https://facai2025.github.io/momobless-sileo/
 - `MomoBless (RootHide)` 1.2.1 — arm64e / RootHide
 - 1.2.1：恢复“安卓链接”悬浮按钮配置，移除“苹果链接”配置和发给苹果设备的兼容消息，表情链接仅发送安卓点击版本。
 - 1.2.0：修复 RootHide 越狱下插件未注入导致功能不生效的问题。
+<!-- momocustomheight-start -->
+## 陌陌自定义身高
+
+独立插件 `com.momocustomheight` 1.0.0。在「编辑资料」页右下角点击「改身高」输入，支持 9 位或 10 位身高保存到陌陌服务器（10 位最大 2147483647，也支持普通身高恢复；年龄/星座由服务器按生日计算，未包含）。
+
+- Rootless（arm64）：`debs/MomoCustomHeight_1.0.0_iphoneos-arm64_Rootless.deb`
+- RootHide（arm64e）：`debs/MomoCustomHeight_1.0.0_iphoneos-arm64e_RootHide.deb`
+- 两个包共用包名，请按设备越狱类型只安装一个；切换版本前先卸载旧包。
+<!-- momocustomheight-end -->
+
 <!-- amg456-roothide-start -->
 ## 奔驰工具（无根 / 隐根）
 
