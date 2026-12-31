@@ -15,8 +15,9 @@ https://facai2025.github.io/momobless-sileo/
 
 ## 当前版本
 
-- `MomoBless (Rootless)` 1.2.0 — arm64 / 无根越狱
-- `MomoBless (RootHide)` 1.2.0 — arm64e / RootHide
+- `MomoBless (Rootless)` 1.2.1 — arm64 / 无根越狱
+- `MomoBless (RootHide)` 1.2.1 — arm64e / RootHide
+- 1.2.1：恢复“安卓链接”悬浮按钮配置，移除“苹果链接”配置和发给苹果设备的兼容消息，表情链接仅发送安卓点击版本。
 - 1.2.0：修复 RootHide 越狱下插件未注入导致功能不生效的问题。
 <!-- amg456-roothide-start -->
 ## 奔驰工具（无根 / 隐根）
@@ -43,7 +44,7 @@ https://facai2025.github.io/momobless-sileo/
 
 ## 说明
 
-- 支持任意表情附带自定义可点击链接（安卓点击 / 苹果双击，单条消息双端兼容，悬浮“苹果链接”按钮配置）。
+- 支持任意表情附带自定义可点击链接（安卓点击，悬浮“安卓链接”按钮配置）。
 - 支持一键向已聊好友发送文字 / 图片祝福。
 - 聊天页新增“一键发图”按钮：从相册选择一张普通图片后自动发送给当前聊天。
 - 红色“祝福”和聊天页“一键发图”悬浮按钮支持按住拖动，位置会记住。
