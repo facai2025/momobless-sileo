@@ -96,34 +96,34 @@ Icon: https://facai2025.github.io/momobless-sileo/icons/antidetectlab.png
 
 Package: com.momobless
 Name: MomoBless (Rootless)
-Version: 1.0.0
+Version: 1.1.0
 Architecture: iphoneos-arm64
 Section: Tweaks
 Depends: mobilesubstrate (>= 0.9.5000) | ellekit
 Maintainer: MicVoice
 Author: MicVoice
 Installed-Size: 367
-Description: 陌陌任意表情附带自定义可点击链接（安卓点击/苹果双击，单条消息双端兼容）；已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）；聊天页当前聊天单张普通图片一键发送；悬浮按钮支持拖动
-Filename: debs/MomoBless_1.0.0_iphoneos-arm64_Rootless.deb
-Size: 95506
-MD5sum: 7e32fad735ad99407c303cdedcfbf2b3
-SHA1: 1fe82ee3316d6303610bfc0673afb8e33cd286c5
-SHA256: 519936c0cfc4f8ab2026d35f54712a1c6963f6004c73a7acc4e18a6171ab643c
-SHA512: b5034126ac711a303157cf9e28ce1222cd15526af33cd33c1288ee0bfb79494be5c761bd086e899a140707f0b34b7e92dce9f56012cf2b6ea1ab20122c917a9c
+Description: 陌陌任意表情附带自定义可点击链接（安卓点击/苹果双击，单条消息双端兼容，点击后用手机自带浏览器打开）；已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）；聊天页当前聊天单张普通图片一键发送；悬浮按钮支持拖动
+Filename: debs/MomoBless_1.1.0_iphoneos-arm64_Rootless.deb
+Size: 95878
+MD5sum: a68190d2b528713e30f9e7031569a45a
+SHA1: 1d37955b7e872fd48e94485c3998501b8d73344a
+SHA256: 4e880f72ed28c834e1be0ac7ef59d7ccd176da2f799855460b136f32a1113060
+SHA512: 9c5c71e1249b30486c1b0bc442116ce5aa17beeb11bd384c8cdc048ee17c4622095ea981c9b8e64c1c8b752bd5312d7250be1d6345b1baa005a543fa63cf0eb6
 
 Package: com.momobless
 Name: MomoBless (RootHide)
-Version: 1.0.0
+Version: 1.1.0
 Architecture: iphoneos-arm64e
 Section: Tweaks
 Depends: mobilesubstrate (>= 0.9.5000) | ellekit
 Maintainer: MicVoice
 Author: MicVoice
 Installed-Size: 367
-Description: 陌陌任意表情附带自定义可点击链接（安卓点击/苹果双击，单条消息双端兼容）；已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）；聊天页当前聊天单张普通图片一键发送；悬浮按钮支持拖动
-Filename: debs/MomoBless_1.0.0_iphoneos-arm64e_RootHide.deb
-Size: 95470
-MD5sum: 409e44a20f046b13195c59ff17d91321
-SHA1: d9f1de35c622a64a36cc9f9641d6ad9527636227
-SHA256: cf6834ec7ad2737cfbb8c7b7b29d4288870021b02d381e997e5768ad47658753
-SHA512: 9e35ababb2498b6343af76e7eeca6345d88ddeba2343ae3142273cd37f07c62194c9eb5bdc0318c42954f645da61c6673b36b4a9ddf8eb6f3f2fc3a1c9b6dd61
+Description: 陌陌任意表情附带自定义可点击链接（安卓点击/苹果双击，单条消息双端兼容，点击后用手机自带浏览器打开）；已聊好友及收到的招呼一键群发文字/图片祝福（立即发送）；聊天页当前聊天单张普通图片一键发送；悬浮按钮支持拖动
+Filename: debs/MomoBless_1.1.0_iphoneos-arm64e_RootHide.deb
+Size: 95840
+MD5sum: 5556b82bd957805f5e718f215e062bf7
+SHA1: 45d966a785c7d45956a5ade7e59a5eb0af5164ac
+SHA256: c0d9078da01d0cdaef3c3a057386d0a93f549f036aa6defa08fbbfc1b9d88b7f
+SHA512: 4e605921f003a2e7610b887e374acc61439d7daee144d573fe1cc056a41e38d5392027c1a05c20a81fb1bf35f0b3ccfce21b8961c73203996899eb4fcaf49b3d
